@@ -1,4 +1,4 @@
-# Episode 1: Two people bought the last concert ticket
+# Race conditions: two people bought the last concert ticket
 
 A race condition, and the one-statement fix, in about 150 lines of Python.
 
@@ -56,4 +56,4 @@ while you pay. Build that, keeping the same rule (claim in one atomic step).
 
 Stretch: what happens if the winner's "confirm" request is retried after a timeout? Make the
 second attempt return the same answer without changing anything. That's idempotency, and it's
-what [episode 2](../episode-2-idempotency/) builds.
+what the [idempotency example](../idempotency/) builds.

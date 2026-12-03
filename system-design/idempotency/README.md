@@ -1,4 +1,4 @@
-# Episode 2: Idempotency (why retrying a payment can charge you twice)
+# Idempotency: why retrying a payment can charge you twice
 
 A payment API in two versions, a fake payment provider, and tests that kill processes and
 count what the customer actually got charged. No real money or card details anywhere.
