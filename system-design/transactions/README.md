@@ -1,10 +1,10 @@
-# Database transactions: all of it, or none of it
+# Atomicity: why database transactions are all or nothing
 
 Video: on the [Systems with Ski](https://www.youtube.com/@SystemsWithSki) channel
 
 ## What you will learn
 
-- What a transaction is, and the problem it solves.
+- What a transaction is, and the problem atomicity solves.
 - What `BEGIN`, `COMMIT` and `ROLLBACK` each do.
 - What happens to a transaction when the program dies before it commits.
 - What atomicity means (the A in ACID).
