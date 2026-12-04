@@ -12,6 +12,7 @@ The topics stand on their own. Start with whichever one you need.
 | --- | --- | --- | --- |
 | Race conditions | Two buyers, one ticket, and the atomic conditional update that fixes it | [`system-design/race-conditions/`](system-design/race-conditions/) | Python 3 |
 | Idempotency | Why retrying a payment can charge you twice, and idempotency keys | [`system-design/idempotency/`](system-design/idempotency/) | Python 3.11+, PostgreSQL (Docker or local) |
+| Database transactions | Several changes that count as one: begin, commit, rollback | [`system-design/transactions/`](system-design/transactions/) | Python 3 |
 
 ## AI engineering
 
