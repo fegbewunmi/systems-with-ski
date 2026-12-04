@@ -1,0 +1,16 @@
+{
+  "model": "claude-haiku-5-5",
+  "date": "2026-12-04",
+  "question": "What is Sole Street's return policy? Answer in one sentence.",
+  "policy": "Sole Street return policy: unworn items can be returned within 14 days. Customers pay return shipping.",
+  "without_context": [
+    "I don't have reliable details on Sole Street's current return policy, so please check their website's returns or FAQ page, or contact their customer service directly.",
+    "I don't have reliable details about Sole Street's current return policy, so please check their website's returns or FAQ page, or contact their customer service directly.",
+    "I don't have reliable details about Sole Street's current return policy, so please check their website's returns or FAQ page, or contact their customer service directly."
+  ],
+  "with_context": [
+    "Sole Street allows unworn items to be returned within 14 days, with customers paying the return shipping.",
+    "Sole Street allows unworn items to be returned within 14 days, with the customer responsible for paying return shipping.",
+    "Sole Street allows unworn items to be returned within 14 days, with customers paying the return shipping."
+  ]
+}

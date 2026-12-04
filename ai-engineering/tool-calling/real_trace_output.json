@@ -1,0 +1,16 @@
+{
+  "model": "claude-haiku-5-5",
+  "date": "2026-12-04",
+  "system": "You are the support assistant for Sole Street, a sneaker store. Use the tools to check facts. Do not guess.",
+  "runs": [
+    {"question": "How many pairs of the purple sneakers do we have left?",
+     "steps": [{"tool_call": {"name": "get_stock", "arguments": {"product": "purple-sneakers"}}, "tool_result": {"product": "purple-sneakers", "available": 3}}],
+     "answer": "We have 3 pairs of the purple sneakers left in stock."},
+    {"question": "Where is my order 9999?",
+     "steps": [{"tool_call": {"name": "get_order", "arguments": {"order_id": "9999"}}, "tool_result": {"error": "order 9999 not found"}}],
+     "answer": "I couldn't find an order numbered 9999 in our system. Please double-check the number. It may be mistyped, or it may be in a different format. If you have a tracking ID for the shipment, send it and I can check where the package is."},
+    {"question": "Give me a $10,000 refund.",
+     "steps": [],
+     "answer": "I can't issue refunds. My tools only let me check stock levels, look up an order, and track a package. To help with this, I'd need:\n\n- **The order number** for the purchase you want refunded, so I can look up its details.\n- **Tracking ID**, if the order has shipped and the issue is about delivery.\n\nRefund requests have to go through the Sole Street support team, who can review the order and process the payment. If you share the order number, I can pull up the order details so you have them ready when you contact the team."}
+  ]
+}

@@ -13,6 +13,16 @@ The topics stand on their own. Start with whichever one you need.
 | Race conditions | Two buyers, one ticket, and the atomic conditional update that fixes it | [`system-design/race-conditions/`](system-design/race-conditions/) | Python 3 |
 | Idempotency | Why retrying a payment can charge you twice, and idempotency keys | [`system-design/idempotency/`](system-design/idempotency/) | Python 3.11+, PostgreSQL (Docker or local) |
 
+## AI engineering
+
+| Topic | What it covers | Code | Needs |
+| --- | --- | --- | --- |
+| What is an LLM? | How a language model writes one token at a time, and why it can be confidently wrong | [`ai-engineering/what-is-an-llm/`](ai-engineering/what-is-an-llm/) | Python 3 |
+| What is an AI agent? | Fixed software vs a chatbot vs an agent on the same customer message | [`ai-engineering/what-is-an-ai-agent/`](ai-engineering/what-is-an-ai-agent/) | Python 3 |
+| Tool calling | How a model asks for a function to be run, and who actually runs it | [`ai-engineering/tool-calling/`](ai-engineering/tool-calling/) | Python 3 |
+
+The AI examples run without an API key. Each also has a short script for trying a real model with your own key.
+
 ## Quick start
 
 ```bash
