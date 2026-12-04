@@ -40,7 +40,7 @@ python3 transactions.py     # prints the three situations below
 python3 -m unittest -v      # 5 tests
 ```
 
-Output (the "power cut" is an exception raised after step 1, standing in for a crash):
+Output:
 
 ```
 WITHOUT a transaction, power cut after step 1:

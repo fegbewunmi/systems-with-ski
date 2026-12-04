@@ -18,7 +18,9 @@ happen. The rules are the ones you declare, called constraints. A rule that live
 someone's head is not enforced.
 
 **Durability.** Once the database says a transaction is committed, that change survives a
-crash or a power cut. It does this by writing the change to disk before it answers.
+crash or a power cut. It does this by writing the change to disk before it answers. Durable
+doesn't mean indestructible: if the disk itself is lost, you need copies somewhere else
+(backups, replication).
 
 ## The example
 
@@ -59,28 +61,11 @@ What to notice:
   is killed with `SIGKILL` before committing. Afterwards "Dune" is returned and "Emma" is still
   on loan.
 
-## What is and isn't shown
-
-The durability test kills the program, which stands in for the power cut in the video. It
-shows that committed work survives the program dying and uncommitted work doesn't. It can't
-prove survival of a real power loss. That depends on the database waiting for the disk
-(`PRAGMA synchronous = FULL` here) and on the disk and operating system being honest about
-when data is really written.
-
-Durable also doesn't mean indestructible. If the disk is lost, so is the data, unless there are
-copies elsewhere (backups, replication). Those aren't covered here.
-
-"Consistency" in ACID means the declared rules hold. The word is also used for a different
-idea in distributed systems (whether every copy of the data shows the same value). This lesson
-is only about the first one.
-
 ## Try it
 
 1. Add a rule that a member can't borrow while they have an unpaid fine. Which table does the
    constraint go on?
-2. Change `PRAGMA synchronous = FULL` to `OFF` and run the tests. They still pass. Why can't
-   this test tell the difference, and what kind of failure would?
-3. In `_crash`, move the kill to before the first `COMMIT`. What does the state look like
+2. In `_crash`, move the kill to before the first `COMMIT`. What does the state look like
    afterwards?
-4. Remove the `PRAGMA foreign_keys = ON` line and lend a book to someone who isn't a member.
+3. Remove the `PRAGMA foreign_keys = ON` line and lend a book to someone who isn't a member.
    The `REFERENCES` rule is still declared. Why isn't it enforced any more?

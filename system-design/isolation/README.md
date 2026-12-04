@@ -54,23 +54,16 @@ What to notice:
   He sees 20. Amara still sees 40, and after his rollback it is still 40. She never saw a
   number that wasn't real.
 
-## What is and isn't shown
+## Avoiding a lost update
 
-SQLite doesn't allow dirty reads between ordinary connections, so the dirty read in the video
-is an illustration of what would happen without isolation. The example shows the protection
-working instead. Most databases also refuse dirty reads on their default setting.
-
-The lost update is real and runs here. It can also happen on the default isolation level of
-many popular databases whenever the code reads a value first and writes it back later.
-Ways to avoid it:
+A lost update can happen whenever code reads a value first and writes it back later. Ways to
+avoid it:
 
 - do the change in one statement: `UPDATE totals SET dollars = dollars + 10 ...`
   (see [Race conditions](../race-conditions/));
 - take the write turn before reading, as `add_tip` does (in PostgreSQL or MySQL:
   `SELECT ... FOR UPDATE`);
 - use a stricter isolation level and retry when the database rejects a transaction.
-
-This lesson doesn't cover the named isolation levels, phantom reads, or deadlocks.
 
 ## Try it
 
