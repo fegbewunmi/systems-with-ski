@@ -13,6 +13,8 @@ The topics stand on their own. Start with whichever one you need.
 | Race conditions | Two buyers, one ticket, and the atomic conditional update that fixes it | [`system-design/race-conditions/`](system-design/race-conditions/) | Python 3 |
 | Idempotency | Why retrying a payment can charge you twice, and idempotency keys | [`system-design/idempotency/`](system-design/idempotency/) | Python 3.11+, PostgreSQL (Docker or local) |
 | Atomicity | Database transactions as all or nothing: begin, commit, rollback | [`system-design/transactions/`](system-design/transactions/) | Python 3 |
+| Isolation | Two transactions at once: lost updates, dirty reads, and taking turns | [`system-design/isolation/`](system-design/isolation/) | Python 3 |
+| Consistency and durability | Declared rules are never broken, and a commit survives a crash | [`system-design/consistency-durability/`](system-design/consistency-durability/) | Python 3 |
 
 ## AI engineering
 
