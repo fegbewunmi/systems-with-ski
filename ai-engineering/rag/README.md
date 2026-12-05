@@ -82,6 +82,37 @@ What the tests cover:
 - **Meaning:** with the real embedding model, "My plant hasn't gotten any bigger in months"
   finds the note about stunted growth.
 
+## A real run
+
+`demo_output.json` is the exact output of one run on 2026-12-05, with `all-MiniLM-L6-v2` for
+embeddings and `claude-haiku-5-5` for answers. Answers vary from run to run.
+
+Top three chunks retrieved for each question, with their similarity scores:
+
+| Question | 1st | 2nd | 3rd |
+|---|---|---|---|
+| How often do I water my cactus? | 0.83 desert cactus (watering) | 0.73 Christmas cactus (watering) | 0.58 cactus soil (repotting) |
+| My plant hasn't gotten any bigger in months. | 0.47 stunted growth (feeding) | 0.43 no feeding in winter (feeding) | 0.38 ferns (watering) |
+| There are little cobwebs under the leaves. | 0.63 spider mites (pests) | 0.47 pale new leaves (feeding) | 0.45 fungus gnats (pests) |
+| Can I bring a plant back if I change my mind? | 0.48 returns (shop) | 0.35 leaning plant (light) | 0.30 ferns (watering) |
+| What is the capital of France? | 0.10 | 0.09 | 0.09 |
+
+What to notice:
+
+- **The right chunk came first every time**, and the question about France scored far below
+  the 0.3 cutoff, so the system answered "I can't find that in the care binder" without
+  asking the model.
+- **The Christmas cactus came back second** for the cactus question. The model handled it by
+  answering for both kinds: "It depends on the type of cactus".
+- **Different words, same meaning.** The growth question shares no key words with the
+  "stunted growth" note and still found it, though with a lower score (0.47) than the
+  questions that share words with their answers.
+- **With and without retrieval.** Asked about cobwebs with no notes, the model said they were
+  "likely the work of small spiders" and "usually harmless". With the binder's passage in the
+  prompt it said spider mites, and gave the shop's treatment.
+- **The third chunk is often filler.** For the returns question, a note about ferns scraped
+  in at 0.30. Asking for three chunks means you get three, relevant or not.
+
 ## Trade-offs
 
 - **It can retrieve the wrong thing.** A chunk can look similar to the question and still be

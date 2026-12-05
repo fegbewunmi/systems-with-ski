@@ -1,0 +1,119 @@
+{
+  "date": "2026-12-05",
+  "embedding_model": "all-MiniLM-L6-v2",
+  "chunks": 19,
+  "numbers_per_embedding": 384,
+  "model": "claude-haiku-5-5",
+  "questions": [
+    {
+      "question": "How often do I water my cactus?",
+      "retrieved": [
+        {
+          "score": 0.827,
+          "source": "watering.md",
+          "text": "Watering: Desert cactus (the round and column cacti we sell): water once every four weeks. In winter, stretch that to every six weeks. Always let the soil dry out completely first."
+        },
+        {
+          "score": 0.731,
+          "source": "watering.md",
+          "text": "Watering: Christmas cactus: water once a week. It is a jungle plant, not a desert plant, so it likes its soil slightly damp."
+        },
+        {
+          "score": 0.582,
+          "source": "repotting.md",
+          "text": "Repotting: Cacti need gritty cactus soil. Ordinary potting soil holds too much water for them."
+        }
+      ],
+      "without_retrieval": "Water your cactus deeply about once every 2 to 4 weeks during the growing season (spring and summer), letting the soil dry out completely between waterings, and cut back to once every 1 to 2 months or less in fall and winter.",
+      "with_retrieval": "It depends on the type of cactus:\n\n- **Desert cactus** (the round and column cacti we sell): water once every four weeks, or every six weeks in winter. Let the soil dry out completely before watering.\n- **Christmas cactus**: water once a week. It's a jungle plant, so it likes its soil slightly damp.\n\nSource: watering.md"
+    },
+    {
+      "question": "My plant hasn't gotten any bigger in months.",
+      "retrieved": [
+        {
+          "score": 0.472,
+          "source": "feeding.md",
+          "text": "Feeding: Stunted growth may indicate insufficient nutrients. Feed with our house plant food once a month in spring and summer."
+        },
+        {
+          "score": 0.43,
+          "source": "feeding.md",
+          "text": "Feeding: Do not feed any plant in winter. Most house plants rest in winter and cannot use the food."
+        },
+        {
+          "score": 0.384,
+          "source": "watering.md",
+          "text": "Watering: Ferns: water twice a week and never let the soil dry out. Mist the leaves every morning."
+        }
+      ],
+      "without_retrieval": "The most common reasons a plant stops growing are insufficient light, a pot that's too small or root-bound, nutrient deficiency, or overwatering/underwatering, so check those first, and if it's dormant in winter, that's normal.",
+      "with_retrieval": "Stunted growth may mean your plant isn't getting enough nutrients. Our house plant food can help, and it should be given once a month in spring and summer. Don't feed plants in winter, since most house plants rest then and can't use the food.\n\nSource: feeding.md"
+    },
+    {
+      "question": "There are little cobwebs under the leaves.",
+      "retrieved": [
+        {
+          "score": 0.626,
+          "source": "pests.md",
+          "text": "Pests: Fine webs under the leaves are spider mites. Wipe every leaf with a damp cloth and keep the plant away from others for two weeks."
+        },
+        {
+          "score": 0.47,
+          "source": "feeding.md",
+          "text": "Feeding: Pale new leaves on an otherwise healthy plant usually mean it needs feeding."
+        },
+        {
+          "score": 0.446,
+          "source": "pests.md",
+          "text": "Pests: Tiny flies around the soil are fungus gnats. Let the soil dry out and add a layer of sand on top."
+        }
+      ],
+      "without_retrieval": "Those cobwebs are likely the work of small spiders, which often weave them under leaves to catch prey and shelter from predators, and they're usually harmless to plants and people.",
+      "with_retrieval": "Fine webs under the leaves are a sign of spider mites. Wipe every leaf with a damp cloth and keep the plant away from others for two weeks. (Source: pests.md)"
+    },
+    {
+      "question": "Can I bring a plant back if I change my mind?",
+      "retrieved": [
+        {
+          "score": 0.484,
+          "source": "shop.md",
+          "text": "Shop policies: Returns: a plant can be returned within 14 days with a receipt, as long as it is still alive."
+        },
+        {
+          "score": 0.345,
+          "source": "light.md",
+          "text": "Light: A plant that leans hard toward the window is asking for more light. Turn the pot a quarter turn every week."
+        },
+        {
+          "score": 0.301,
+          "source": "watering.md",
+          "text": "Watering: Ferns: water twice a week and never let the soil dry out. Mist the leaves every morning."
+        }
+      ],
+      "without_retrieval": "Yes, you can usually take a plant back if you ask the person or place that has it soon, while it's still healthy and before it's been mo",
+      "with_retrieval": "Yes, within limits. According to **shop.md**, a plant can be returned within 14 days with a receipt, as long as it is still alive."
+    },
+    {
+      "question": "What is the capital of France?",
+      "retrieved": [
+        {
+          "score": 0.1,
+          "source": "feeding.md",
+          "text": "Feeding: Pale new leaves on an otherwise healthy plant usually mean it needs feeding."
+        },
+        {
+          "score": 0.092,
+          "source": "watering.md",
+          "text": "Watering: Yellow leaves that feel soft usually mean too much water. Stop watering until the top of the soil is dry."
+        },
+        {
+          "score": 0.092,
+          "source": "repotting.md",
+          "text": "Repotting: Cacti need gritty cactus soil. Ordinary potting soil holds too much water for them."
+        }
+      ],
+      "without_retrieval": "The capital of France is Paris.",
+      "with_retrieval": "I can't find that in the care binder."
+    }
+  ]
+}
