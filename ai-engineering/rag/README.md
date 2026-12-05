@@ -56,7 +56,8 @@ The model doesn't get smarter. It gets the right page.
 | Generate | `answer()`, which calls any model you pass in |
 
 ```bash
-pip install numpy sentence-transformers httpx
+python3 -m venv .venv && source .venv/bin/activate    # a clean environment avoids version clashes
+pip install -r requirements.txt
 
 python -m unittest test_rag -v          # the pipeline's own logic, no downloads needed
 python run_demo.py                       # retrieval on five questions, no API key needed
