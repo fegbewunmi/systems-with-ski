@@ -61,6 +61,17 @@ What to notice:
   is killed with `SIGKILL` before committing. Afterwards "Dune" is returned and "Emma" is still
   on loan.
 
+## Trade-offs
+
+- **Rules cost a little on every write.** Each constraint is checked on every change that
+  touches it.
+- **A rule that's too strict blocks changes you want.** If the library later lets teachers
+  borrow ten books, the three-book `CHECK` refuses them until someone changes it. Keep
+  database rules for the things that must never be broken.
+- **Durability costs speed.** Waiting for the disk before answering is slower than answering
+  from memory. Some systems answer first and write a moment later, and accept that a crash can
+  lose the last few changes.
+
 ## Try it
 
 1. Add a rule that a member can't borrow while they have an unpaid fine. Which table does the

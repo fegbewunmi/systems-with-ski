@@ -7,6 +7,7 @@ Video: on the [Systems with Ski](https://www.youtube.com/@SystemsWithSki) channe
 - What a transaction is, and the problem atomicity solves.
 - What `BEGIN`, `COMMIT` and `ROLLBACK` each do.
 - What happens to a transaction when the program dies before it commits.
+- When you need a transaction, and what it costs.
 - What atomicity means (the A in ACID).
 - What a transaction can't cover.
 
@@ -64,6 +65,14 @@ What to notice:
 The connection is opened with `isolation_level=None` so that Python doesn't start or end
 transactions behind your back. Every `BEGIN`, `COMMIT` and `ROLLBACK` in the file is one you
 can see.
+
+## Trade-offs
+
+- **When you need one.** Whenever two or more changes only make sense together. A single
+  statement on its own is already all or nothing.
+- **What it costs.** While a transaction is open, other work that needs the same records may
+  have to wait for it. Keep transactions short: do the slow work first (calling another
+  service, heavy calculations), then begin, make the changes, and commit.
 
 ## What a transaction doesn't cover
 
