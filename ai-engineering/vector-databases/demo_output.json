@@ -1,0 +1,47 @@
+{
+  "books": 50000,
+  "numbers_per_book": 384,
+  "test_queries": 250,
+  "index_build_seconds": 5.2,
+  "neighborhoods": 1000,
+  "settings": [
+    {
+      "search": "1 neighborhood",
+      "books_checked": 70,
+      "ms_per_query": 0.061,
+      "recall_at_10": 0.714
+    },
+    {
+      "search": "5 neighborhoods",
+      "books_checked": 301,
+      "ms_per_query": 0.142,
+      "recall_at_10": 0.992
+    },
+    {
+      "search": "20 neighborhoods",
+      "books_checked": 1032,
+      "ms_per_query": 0.396,
+      "recall_at_10": 1.0
+    },
+    {
+      "search": "every book (exact)",
+      "books_checked": 50000,
+      "ms_per_query": 4.54,
+      "recall_at_10": 1.0
+    }
+  ],
+  "example": {
+    "question": "tips for rock climbing when you have no time",
+    "recall_with_one_neighborhood": 0.0,
+    "exact_top3": [
+      "The complete handbook of rock climbing for retirees: what nobody tells you",
+      "A beginner's guide to rock climbing for retirees: what nobody tells you",
+      "The complete handbook of rock climbing for retirees"
+    ],
+    "one_neighborhood_top3": [
+      "A field guide to rock climbing on a tight budget: step by step",
+      "A field guide to rock climbing on a tight budget: a practical approach",
+      "A field guide to rock climbing on a tight budget: what nobody tells you"
+    ]
+  }
+}

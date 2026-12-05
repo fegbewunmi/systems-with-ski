@@ -1,0 +1,293 @@
+[
+  {
+    "query": "KX-450",
+    "right_part": "KX-450",
+    "exact_lookup": [
+      "KX-450"
+    ],
+    "stages": [
+      {
+        "stage": "keyword",
+        "top": [
+          {
+            "part": "KX-450",
+            "score": 2.29
+          }
+        ],
+        "position_of_right_part": 1
+      },
+      {
+        "stage": "vector",
+        "top": [
+          {
+            "part": "KX-540",
+            "score": 0.456
+          },
+          {
+            "part": "KX-450",
+            "score": 0.435
+          },
+          {
+            "part": "KX-405",
+            "score": 0.358
+          },
+          {
+            "part": "KS-450",
+            "score": 0.352
+          },
+          {
+            "part": "BL-420",
+            "score": 0.349
+          }
+        ],
+        "position_of_right_part": 2
+      },
+      {
+        "stage": "hybrid (fused)",
+        "top": [
+          {
+            "part": "KX-450",
+            "score": 0.0325
+          },
+          {
+            "part": "KX-540",
+            "score": 0.0164
+          },
+          {
+            "part": "KX-405",
+            "score": 0.0159
+          },
+          {
+            "part": "KS-450",
+            "score": 0.0156
+          },
+          {
+            "part": "BL-420",
+            "score": 0.0154
+          }
+        ],
+        "position_of_right_part": 1
+      },
+      {
+        "stage": "hybrid + rerank",
+        "top": [
+          {
+            "part": "KX-450",
+            "score": 8.503
+          },
+          {
+            "part": "KS-450",
+            "score": 6.268
+          },
+          {
+            "part": "KX-540",
+            "score": 2.776
+          },
+          {
+            "part": "KX-405",
+            "score": 2.654
+          },
+          {
+            "part": "OL-530",
+            "score": -7.0
+          }
+        ],
+        "position_of_right_part": 1
+      }
+    ]
+  },
+  {
+    "query": "rubber loop that spins my push mower's cutter",
+    "right_part": "KX-450",
+    "exact_lookup": [],
+    "stages": [
+      {
+        "stage": "keyword",
+        "top": [
+          {
+            "part": "LB-640",
+            "score": 2.975
+          },
+          {
+            "part": "TB-095",
+            "score": 2.807
+          }
+        ],
+        "position_of_right_part": null
+      },
+      {
+        "stage": "vector",
+        "top": [
+          {
+            "part": "KX-450",
+            "score": 0.46
+          },
+          {
+            "part": "LB-640",
+            "score": 0.431
+          },
+          {
+            "part": "KX-540",
+            "score": 0.425
+          },
+          {
+            "part": "TB-095",
+            "score": 0.417
+          },
+          {
+            "part": "KX-405",
+            "score": 0.409
+          }
+        ],
+        "position_of_right_part": 1
+      },
+      {
+        "stage": "hybrid (fused)",
+        "top": [
+          {
+            "part": "LB-640",
+            "score": 0.0325
+          },
+          {
+            "part": "TB-095",
+            "score": 0.0318
+          },
+          {
+            "part": "KX-450",
+            "score": 0.0164
+          },
+          {
+            "part": "KX-540",
+            "score": 0.0159
+          },
+          {
+            "part": "KX-405",
+            "score": 0.0154
+          }
+        ],
+        "position_of_right_part": 3
+      },
+      {
+        "stage": "hybrid + rerank",
+        "top": [
+          {
+            "part": "KX-450",
+            "score": -3.244
+          },
+          {
+            "part": "KX-540",
+            "score": -3.643
+          },
+          {
+            "part": "LB-640",
+            "score": -6.365
+          },
+          {
+            "part": "CB-150",
+            "score": -6.638
+          },
+          {
+            "part": "BL-420",
+            "score": -7.293
+          }
+        ],
+        "position_of_right_part": 1
+      }
+    ]
+  },
+  {
+    "query": "something to stop my mower stalling from dirty fuel",
+    "right_part": "FF-077",
+    "exact_lookup": [],
+    "stages": [
+      {
+        "stage": "keyword",
+        "top": [
+          {
+            "part": "FF-077",
+            "score": 2.975
+          }
+        ],
+        "position_of_right_part": 1
+      },
+      {
+        "stage": "vector",
+        "top": [
+          {
+            "part": "AF-300",
+            "score": 0.422
+          },
+          {
+            "part": "CB-150",
+            "score": 0.4
+          },
+          {
+            "part": "FF-077",
+            "score": 0.387
+          },
+          {
+            "part": "BL-210",
+            "score": 0.363
+          },
+          {
+            "part": "KX-450",
+            "score": 0.356
+          }
+        ],
+        "position_of_right_part": 3
+      },
+      {
+        "stage": "hybrid (fused)",
+        "top": [
+          {
+            "part": "FF-077",
+            "score": 0.0323
+          },
+          {
+            "part": "AF-300",
+            "score": 0.0164
+          },
+          {
+            "part": "CB-150",
+            "score": 0.0161
+          },
+          {
+            "part": "BL-210",
+            "score": 0.0156
+          },
+          {
+            "part": "KX-450",
+            "score": 0.0154
+          }
+        ],
+        "position_of_right_part": 1
+      },
+      {
+        "stage": "hybrid + rerank",
+        "top": [
+          {
+            "part": "OL-530",
+            "score": -8.244
+          },
+          {
+            "part": "AF-300",
+            "score": -8.664
+          },
+          {
+            "part": "CB-150",
+            "score": -9.069
+          },
+          {
+            "part": "BL-210",
+            "score": -9.954
+          },
+          {
+            "part": "WH-800",
+            "score": -10.272
+          }
+        ],
+        "position_of_right_part": 9
+      }
+    ]
+  }
+]

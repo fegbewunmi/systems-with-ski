@@ -30,6 +30,8 @@ The topics stand on their own. Start with whichever one you need.
 | Context windows | Why a model "forgets": what the app sends, removed vs overlooked, and trimming strategies | [`ai-engineering/context-windows/`](ai-engineering/context-windows/) | Python 3, an API key |
 | MCP | The Model Context Protocol: host, client, server, and tools, resources and prompts | [`ai-engineering/mcp/`](ai-engineering/mcp/) | Python 3.10+, mcp |
 | Chunking | Splitting documents for retrieval: fixed size, overlap, and by structure | [`ai-engineering/chunking/`](ai-engineering/chunking/) | Python 3, sentence-transformers |
+| Vector databases | Exact vs approximate search, recall, a small index in NumPy, and a real vector database | [`ai-engineering/vector-databases/`](ai-engineering/vector-databases/) | Python 3, sentence-transformers, chromadb |
+| Hybrid search and reranking | Keyword plus vector search, rank fusion, and a cross-encoder reranker | [`ai-engineering/hybrid-search-reranking/`](ai-engineering/hybrid-search-reranking/) | Python 3, sentence-transformers |
 
 The AI examples run without an API key. Each also has a short script for trying a real model with your own key.
 
