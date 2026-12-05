@@ -1,0 +1,87 @@
+{
+  "embedding_model": "all-MiniLM-L6-v2",
+  "numbers_per_embedding": 384,
+  "first_numbers_for_strawberry_jam": [
+    -0.054,
+    0.002,
+    -0.023,
+    0.028,
+    -0.063,
+    0.06
+  ],
+  "pairs": [
+    {
+      "a": "Strawberry jam, made with fruit and sugar",
+      "b": "Raspberry jam, made with fruit and sugar",
+      "score": 0.917
+    },
+    {
+      "a": "Strawberry jam, made with fruit and sugar",
+      "b": "Honey, a jar of clear runny honey",
+      "score": 0.505
+    },
+    {
+      "a": "Strawberry jam, made with fruit and sugar",
+      "b": "Sliced white bread",
+      "score": 0.338
+    },
+    {
+      "a": "Strawberry jam, made with fruit and sugar",
+      "b": "Motor oil for car engines",
+      "score": -0.001
+    }
+  ],
+  "searches": [
+    {
+      "query": "something sweet to spread on toast",
+      "results": [
+        {
+          "product": "Salted butter, a block for spreading",
+          "score": 0.555
+        },
+        {
+          "product": "Strawberry jam, made with fruit and sugar",
+          "score": 0.459
+        },
+        {
+          "product": "Sliced white bread",
+          "score": 0.446
+        }
+      ]
+    },
+    {
+      "query": "something to clean the dishes",
+      "results": [
+        {
+          "product": "Dish soap, lemon scented",
+          "score": 0.499
+        },
+        {
+          "product": "Laundry detergent",
+          "score": 0.477
+        },
+        {
+          "product": "Salted butter, a block for spreading",
+          "score": 0.305
+        }
+      ]
+    },
+    {
+      "query": "sugar-free jam",
+      "results": [
+        {
+          "product": "Strawberry jam, made with fruit and sugar",
+          "score": 0.772
+        },
+        {
+          "product": "Raspberry jam, made with fruit and sugar",
+          "score": 0.756
+        },
+        {
+          "product": "Sugar-free strawberry fruit spread",
+          "score": 0.539
+        }
+      ]
+    }
+  ]
+}

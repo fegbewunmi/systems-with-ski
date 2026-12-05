@@ -25,6 +25,7 @@ The topics stand on their own. Start with whichever one you need.
 | What is an AI agent? | Fixed software vs a chatbot vs an agent on the same customer message | [`ai-engineering/what-is-an-ai-agent/`](ai-engineering/what-is-an-ai-agent/) | Python 3 |
 | Tool calling | How a model asks for a function to be run, and who actually runs it | [`ai-engineering/tool-calling/`](ai-engineering/tool-calling/) | Python 3 |
 | RAG | How AI answers from your own documents: chunks, embeddings, retrieval | [`ai-engineering/rag/`](ai-engineering/rag/) | Python 3, sentence-transformers |
+| Embeddings | How text becomes numbers, similarity scores, semantic search, and why similar is not correct | [`ai-engineering/embeddings/`](ai-engineering/embeddings/) | Python 3, sentence-transformers |
 
 The AI examples run without an API key. Each also has a short script for trying a real model with your own key.
 
