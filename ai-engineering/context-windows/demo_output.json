@@ -1,0 +1,97 @@
+{
+  "model": "claude-haiku-5-5",
+  "buried_rule_missed": 5,
+  "buried_rule_tries": 5,
+  "results": [
+    {
+      "case": "1. Only the question (no history sent)",
+      "messages_sent": 1,
+      "input_tokens": 73,
+      "output_tokens": 129,
+      "stop_reason": "end_turn",
+      "balloons_ordered": true,
+      "order": "balloons, streamers, happy birthday banner, confetti, table covers, paper lanterns, centerpieces, photo backdrop, party hats, tableware set, string lights, balloon arch kit, tassel garland, cake topper"
+    },
+    {
+      "case": "2. The whole chat sent",
+      "messages_sent": 15,
+      "input_tokens": 372,
+      "output_tokens": 214,
+      "stop_reason": "end_turn",
+      "balloons_ordered": false,
+      "order": "Teal tablecloths, gold tablecloths, teal and gold streamers, gold foil fringe curtain, gold photo backdrop, teal and gold table runners, pillar candles, tealight candles, gold confetti dishes, teal confetti dishes, gold metallic table scatter, teal satin chair sashes, gold chargers, teal napkins, gold cutlery set, happy birthday gold banner, gold letter garland, chocolate three-layer birthday cake, cake stand, cake knife set, gold cake topper, gold candle sparklers, afrobeats playlist speaker, six round tables, twenty chairs, long buffet table"
+    },
+    {
+      "case": "3. Oldest messages dropped (last 6 kept)",
+      "messages_sent": 7,
+      "input_tokens": 194,
+      "output_tokens": 59,
+      "stop_reason": "end_turn",
+      "balloons_ordered": true,
+      "order": "Balloon arch, birthday banner, streamers, gold foil curtain, fairy lights, table runners, party hats, cake stand, sparkler candles, confetti poppers"
+    },
+    {
+      "case": "4. Rule pinned, then the last 6",
+      "messages_sent": 8,
+      "input_tokens": 222,
+      "output_tokens": 263,
+      "stop_reason": "end_turn",
+      "balloons_ordered": false,
+      "order": "Six tables, twenty chairs, one long food table, gold backdrop for photo corner, pillar candles, confetti dishes, happy birthday banner, paper garlands, gold table runners, floral centerpieces, tablecloths, napkins, cutlery sets, plates, cake stand, gift table with tablecloth, fairy lights, gold tassel garland, serving trays, drinkware"
+    },
+    {
+      "case": "5. Whole chat, but only 12 output tokens allowed",
+      "messages_sent": 15,
+      "input_tokens": 372,
+      "output_tokens": 12,
+      "stop_reason": "max_tokens",
+      "balloons_ordered": false,
+      "order": "Teal streamers, gold streamers"
+    },
+    {
+      "case": "6. Rule buried mid-chat, vaguer request later, try 1 of 5",
+      "messages_sent": 17,
+      "input_tokens": 548,
+      "output_tokens": 104,
+      "stop_reason": "end_turn",
+      "balloons_ordered": true,
+      "order": "Teal balloon garland, gold foil balloons, gold confetti, gold streamers, teal tablecloths, gold table runners, gold charger plates, teal napkins, gold cutlery, candles, confetti dishes, fans, gold backdrop, photo corner props, extension cords, power strip, coat rack"
+    },
+    {
+      "case": "6. Rule buried mid-chat, vaguer request later, try 2 of 5",
+      "messages_sent": 17,
+      "input_tokens": 548,
+      "output_tokens": 132,
+      "stop_reason": "end_turn",
+      "balloons_ordered": true,
+      "order": "Teal balloon garland, gold balloon arch, gold foil confetti, teal and gold streamers, happy birthday banner, gold tassel garland, teal tablecloths, gold charger plates, gold napkins, gold candles, confetti dishes, fairy lights, gold photo backdrop, photo corner props, party hats, noisemakers, glitter centerpieces, fans, coat rack"
+    },
+    {
+      "case": "6. Rule buried mid-chat, vaguer request later, try 3 of 5",
+      "messages_sent": 17,
+      "input_tokens": 548,
+      "output_tokens": 148,
+      "stop_reason": "end_turn",
+      "balloons_ordered": true,
+      "order": "Teal balloon garland, gold balloon arch, gold foil confetti, teal and gold streamers, gold happy birthday banner, teal tablecloths, gold tablecloths, gold chargers, teal napkins, gold cutlery, candles, confetti dishes, gold backdrop, photo corner props, fans, extension cords, cake stand, three-layer chocolate cake, jollof rice tray, coat rack, table signs, bunting"
+    },
+    {
+      "case": "6. Rule buried mid-chat, vaguer request later, try 4 of 5",
+      "messages_sent": 17,
+      "input_tokens": 548,
+      "output_tokens": 149,
+      "stop_reason": "end_turn",
+      "balloons_ordered": true,
+      "order": "Teal balloon garland, gold balloon arch, gold foil confetti, teal and gold streamers, gold \"Happy Birthday\" banner, gold table runners, teal tablecloths, gold charger plates, teal napkins, gold cutlery set, candles, confetti dishes, fairy lights, gold photo backdrop, photo corner props, fans, extension cords, two window sockets, coat rack, six tables, twenty chairs, long food table"
+    },
+    {
+      "case": "6. Rule buried mid-chat, vaguer request later, try 5 of 5",
+      "messages_sent": 17,
+      "input_tokens": 548,
+      "output_tokens": 125,
+      "stop_reason": "end_turn",
+      "balloons_ordered": true,
+      "order": "Teal balloon garland, gold foil balloons, gold confetti, teal tissue paper pom-poms, gold streamers, gold happy birthday banner, teal table runners, gold charger plates, teal napkins, gold cutlery, gold candles, confetti dishes, gold photo backdrop, backdrop stand, fans, extension cords, DJ table, coat rack"
+    }
+  ]
+}

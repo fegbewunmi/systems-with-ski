@@ -26,6 +26,7 @@ The topics stand on their own. Start with whichever one you need.
 | Tool calling | How a model asks for a function to be run, and who actually runs it | [`ai-engineering/tool-calling/`](ai-engineering/tool-calling/) | Python 3 |
 | RAG | How AI answers from your own documents: chunks, embeddings, retrieval | [`ai-engineering/rag/`](ai-engineering/rag/) | Python 3, sentence-transformers |
 | Embeddings | How text becomes numbers, similarity scores, semantic search, and why similar is not correct | [`ai-engineering/embeddings/`](ai-engineering/embeddings/) | Python 3, sentence-transformers |
+| Context windows | Why a model "forgets": what the app sends, removed vs overlooked, and trimming strategies | [`ai-engineering/context-windows/`](ai-engineering/context-windows/) | Python 3, an API key |
 
 The AI examples run without an API key. Each also has a short script for trying a real model with your own key.
 
