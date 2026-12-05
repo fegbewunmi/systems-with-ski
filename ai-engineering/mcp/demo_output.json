@@ -1,0 +1,48 @@
+[
+  {
+    "host": "chat app",
+    "server": "Hotel front desk",
+    "protocol_version": "2026-07-28",
+    "tools_offered_to_model": [
+      "book_wake_up_call",
+      "order_room_service"
+    ],
+    "schema_for_first_tool": {
+      "type": "object",
+      "properties": {
+        "room": {
+          "title": "Room",
+          "type": "integer"
+        },
+        "time": {
+          "title": "Time",
+          "type": "string"
+        }
+      },
+      "required": [
+        "room",
+        "time"
+      ],
+      "title": "book_wake_up_callArguments"
+    },
+    "tool_result": "jollof rice is on its way to room 12. $16 added to the bill.",
+    "failed_call": {
+      "is_error": true,
+      "message": "Error executing tool order_room_service: 'lobster' is not on the menu. Read hotel://menu to see what is."
+    }
+  },
+  {
+    "host": "lobby kiosk",
+    "server": "Hotel front desk",
+    "tools_on_server": [
+      "book_wake_up_call",
+      "order_room_service"
+    ],
+    "tools_offered_to_model": [
+      "book_wake_up_call"
+    ],
+    "resource_hotel_menu": "club sandwich: $14\njollof rice: $16\npot of tea: $5",
+    "prompt_welcome_note": "Write a two-sentence welcome note for Jay, who has just checked in. Mention that room service is available until midnight.",
+    "tool_result": "Wake-up call booked for room 12 at 06:30."
+  }
+]
