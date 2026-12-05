@@ -23,6 +23,7 @@ The topics stand on their own. Start with whichever one you need.
 | What is an LLM? | How a language model writes one token at a time, and why it can be confidently wrong | [`ai-engineering/what-is-an-llm/`](ai-engineering/what-is-an-llm/) | Python 3 |
 | What is an AI agent? | Fixed software vs a chatbot vs an agent on the same customer message | [`ai-engineering/what-is-an-ai-agent/`](ai-engineering/what-is-an-ai-agent/) | Python 3 |
 | Tool calling | How a model asks for a function to be run, and who actually runs it | [`ai-engineering/tool-calling/`](ai-engineering/tool-calling/) | Python 3 |
+| RAG | How AI answers from your own documents: chunks, embeddings, retrieval | [`ai-engineering/rag/`](ai-engineering/rag/) | Python 3, sentence-transformers |
 
 The AI examples run without an API key. Each also has a short script for trying a real model with your own key.
 
