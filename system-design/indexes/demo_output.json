@@ -1,0 +1,45 @@
+{
+  "rows": 500000,
+  "no_index": {
+    "plan": "SCAN records",
+    "ms": 24.763,
+    "rows_found": 1
+  },
+  "with_index": {
+    "plan": "SEARCH records USING INDEX idx_artist (artist=?)",
+    "ms": 0.005,
+    "rows_found": 1,
+    "build_seconds": 0.28,
+    "file_mb_before": 29.9,
+    "file_mb_after": 43.7
+  },
+  "speedup": 4953,
+  "other_column": {
+    "plan": "SCAN records",
+    "ms": 28.253,
+    "rows_found": 6468
+  },
+  "low_selectivity": {
+    "rows_found": 62211,
+    "ms_without_index": 99.958,
+    "ms_with_index": 73.149,
+    "plan_with_index": "SEARCH records USING INDEX idx_genre (genre=?)"
+  },
+  "insert_cost": [
+    {
+      "indexes": 0,
+      "seconds": 0.061,
+      "file_mb": 12.0
+    },
+    {
+      "indexes": 1,
+      "seconds": 0.374,
+      "file_mb": 18.0
+    },
+    {
+      "indexes": 5,
+      "seconds": 1.67,
+      "file_mb": 32.3
+    }
+  ]
+}

@@ -1,0 +1,149 @@
+[
+  {
+    "strategy": "fixed size (280 characters)",
+    "chunks": 8,
+    "characters_stored": 2030,
+    "answers": [
+      {
+        "question": "What are the ingredients for the birthday cake?",
+        "retrieved": [
+          {
+            "score": 0.568,
+            "chunk": "lt and brown sugar into the water until they dissolve. Add the bay leaves, peppercorns and oranges. Lower the turkey in, cover, and keep it cold for twelve hours. Rinse well before roasting.\n\n## Birthday Cake\n\nI have made this cake for every birthday in this family since 1974. Do"
+          },
+          {
+            "score": 0.43,
+            "chunk": "eat eight.\n\nIngredients: 2 cups of flour, 2 tablespoons of sugar, 1 tablespoon of baking powder, a pinch of salt, 2 eggs, 1 and a half cups of milk, 3 tablespoons of melted butter.\n\nMethod: Whisk the dry things, then the wet things, then both together, but leave it lumpy. Rest th"
+          }
+        ],
+        "model_answer": "The birthday cake needs 2 cups of flour, 2 tablespoons of sugar, 1 tablespoon of baking powder, a pinch of salt, 2 eggs, 1 and a half cups of milk, and 3 tablespoons of melted butter."
+      },
+      {
+        "question": "How long do I bake the birthday cake?",
+        "retrieved": [
+          {
+            "score": 0.511,
+            "chunk": "lt and brown sugar into the water until they dissolve. Add the bay leaves, peppercorns and oranges. Lower the turkey in, cover, and keep it cold for twelve hours. Rinse well before roasting.\n\n## Birthday Cake\n\nI have made this cake for every birthday in this family since 1974. Do"
+          },
+          {
+            "score": 0.361,
+            "chunk": "eat eight.\n\nIngredients: 2 cups of flour, 2 tablespoons of sugar, 1 tablespoon of baking powder, a pinch of salt, 2 eggs, 1 and a half cups of milk, 3 tablespoons of melted butter.\n\nMethod: Whisk the dry things, then the wet things, then both together, but leave it lumpy. Rest th"
+          }
+        ],
+        "model_answer": "The excerpts don't say how long to bake the birthday cake."
+      },
+      {
+        "question": "How much salt goes in the pepper soup?",
+        "retrieved": [
+          {
+            "score": 0.431,
+            "chunk": "mix everything in a jug, and chill. Add the mint just before serving.\n"
+          },
+          {
+            "score": 0.379,
+            "chunk": " the milk and vanilla. Bake at 350 degrees for 35 minutes. Cool completely before icing.\n\n## Pepper Soup\n\nFor colds, heartbreak and bad weather.\n\nIngredients: 2 pounds of goat meat, 1 onion, 2 tablespoons of pepper soup spice, 2 scotch bonnet peppers, 1 teaspoon of salt, 6 cups o"
+          }
+        ],
+        "model_answer": "According to the excerpt, the pepper soup calls for 1 teaspoon of salt."
+      }
+    ]
+  },
+  {
+    "strategy": "fixed size with overlap (280, overlap 100)",
+    "chunks": 12,
+    "characters_stored": 3080,
+    "answers": [
+      {
+        "question": "What are the ingredients for the birthday cake?",
+        "retrieved": [
+          {
+            "score": 0.642,
+            "chunk": "rcorns and oranges. Lower the turkey in, cover, and keep it cold for twelve hours. Rinse well before roasting.\n\n## Birthday Cake\n\nI have made this cake for every birthday in this family since 1974. Do not change it.\n\nIngredients: 3 cups of flour, 2 cups of sugar, 1 cup of butter,"
+          },
+          {
+            "score": 0.504,
+            "chunk": "amily since 1974. Do not change it.\n\nIngredients: 3 cups of flour, 2 cups of sugar, 1 cup of butter, 4 eggs, 1 cup of milk, 1 tablespoon of baking powder, 2 teaspoons of vanilla.\n\nMethod: Cream the butter and sugar until pale. Beat in the eggs one at a time. Fold in the flour and"
+          }
+        ],
+        "model_answer": "The birthday cake calls for 3 cups of flour, 2 cups of sugar, 1 cup of butter, 4 eggs, 1 cup of milk, 1 tablespoon of baking powder, and 2 teaspoons of vanilla."
+      },
+      {
+        "question": "How long do I bake the birthday cake?",
+        "retrieved": [
+          {
+            "score": 0.511,
+            "chunk": "rcorns and oranges. Lower the turkey in, cover, and keep it cold for twelve hours. Rinse well before roasting.\n\n## Birthday Cake\n\nI have made this cake for every birthday in this family since 1974. Do not change it.\n\nIngredients: 3 cups of flour, 2 cups of sugar, 1 cup of butter,"
+          },
+          {
+            "score": 0.427,
+            "chunk": "Method: Cream the butter and sugar until pale. Beat in the eggs one at a time. Fold in the flour and baking powder, then the milk and vanilla. Bake at 350 degrees for 35 minutes. Cool completely before icing.\n\n## Pepper Soup\n\nFor colds, heartbreak and bad weather.\n\nIngredients: 2"
+          }
+        ],
+        "model_answer": "The birthday cake bakes at 350 degrees for 35 minutes."
+      },
+      {
+        "question": "How much salt goes in the pepper soup?",
+        "retrieved": [
+          {
+            "score": 0.49,
+            "chunk": "ool completely before icing.\n\n## Pepper Soup\n\nFor colds, heartbreak and bad weather.\n\nIngredients: 2 pounds of goat meat, 1 onion, 2 tablespoons of pepper soup spice, 2 scotch bonnet peppers, 1 teaspoon of salt, 6 cups of water, a handful of scent leaves.\n\nMethod: Boil the meat w"
+          },
+          {
+            "score": 0.49,
+            "chunk": "et peppers, 1 teaspoon of salt, 6 cups of water, a handful of scent leaves.\n\nMethod: Boil the meat with the onion and salt for forty minutes. Add the spice and the peppers and simmer for twenty more. Tear in the scent leaves at the end and serve very hot.\n\n## Sunday Pancakes\n\nMak"
+          }
+        ],
+        "model_answer": "The pepper soup calls for 1 teaspoon of salt."
+      }
+    ]
+  },
+  {
+    "strategy": "one chunk per recipe",
+    "chunks": 5,
+    "characters_stored": 1995,
+    "answers": [
+      {
+        "question": "What are the ingredients for the birthday cake?",
+        "retrieved": [
+          {
+            "score": 0.665,
+            "chunk": "## Birthday Cake\n\nI have made this cake for every birthday in this family since 1974. Do not change it.\n\nIngredients: 3 cups of flour, 2 cups of sugar, 1 cup of butter, 4 eggs, 1 cup of milk, 1 tablespoon of baking powder, 2 teaspoons of vanilla.\n\nMethod: Cream the butter and sugar until pale. Beat in the eggs one at a time. Fold in the flour and baking powder, then the milk and vanilla. Bake at 350 degrees for 35 minutes. Cool completely before icing."
+          },
+          {
+            "score": 0.42,
+            "chunk": "## Sunday Pancakes\n\nMakes about twelve. Your grandfather could eat eight.\n\nIngredients: 2 cups of flour, 2 tablespoons of sugar, 1 tablespoon of baking powder, a pinch of salt, 2 eggs, 1 and a half cups of milk, 3 tablespoons of melted butter.\n\nMethod: Whisk the dry things, then the wet things, then both together, but leave it lumpy. Rest the batter for ten minutes. Fry in a medium pan until bubbles show, flip once, and serve hot."
+          }
+        ],
+        "model_answer": "The birthday cake needs 3 cups of flour, 2 cups of sugar, 1 cup of butter, 4 eggs, 1 cup of milk, 1 tablespoon of baking powder, and 2 teaspoons of vanilla."
+      },
+      {
+        "question": "How long do I bake the birthday cake?",
+        "retrieved": [
+          {
+            "score": 0.723,
+            "chunk": "## Birthday Cake\n\nI have made this cake for every birthday in this family since 1974. Do not change it.\n\nIngredients: 3 cups of flour, 2 cups of sugar, 1 cup of butter, 4 eggs, 1 cup of milk, 1 tablespoon of baking powder, 2 teaspoons of vanilla.\n\nMethod: Cream the butter and sugar until pale. Beat in the eggs one at a time. Fold in the flour and baking powder, then the milk and vanilla. Bake at 350 degrees for 35 minutes. Cool completely before icing."
+          },
+          {
+            "score": 0.344,
+            "chunk": "## Sunday Pancakes\n\nMakes about twelve. Your grandfather could eat eight.\n\nIngredients: 2 cups of flour, 2 tablespoons of sugar, 1 tablespoon of baking powder, a pinch of salt, 2 eggs, 1 and a half cups of milk, 3 tablespoons of melted butter.\n\nMethod: Whisk the dry things, then the wet things, then both together, but leave it lumpy. Rest the batter for ten minutes. Fry in a medium pan until bubbles show, flip once, and serve hot."
+          }
+        ],
+        "model_answer": "You bake the birthday cake at 350 degrees for 35 minutes."
+      },
+      {
+        "question": "How much salt goes in the pepper soup?",
+        "retrieved": [
+          {
+            "score": 0.489,
+            "chunk": "## Pepper Soup\n\nFor colds, heartbreak and bad weather.\n\nIngredients: 2 pounds of goat meat, 1 onion, 2 tablespoons of pepper soup spice, 2 scotch bonnet peppers, 1 teaspoon of salt, 6 cups of water, a handful of scent leaves.\n\nMethod: Boil the meat with the onion and salt for forty minutes. Add the spice and the peppers and simmer for twenty more. Tear in the scent leaves at the end and serve very hot."
+          },
+          {
+            "score": 0.311,
+            "chunk": "## Christmas Turkey Brine\n\nStart this the night before. The bucket lives under the stairs.\n\nIngredients: 2 cups of salt, 1 cup of brown sugar, 2 gallons of cold water, 6 bay leaves, 1 tablespoon of peppercorns, 2 oranges cut in half.\n\nMethod: Stir the salt and brown sugar into the water until they dissolve. Add the bay leaves, peppercorns and oranges. Lower the turkey in, cover, and keep it cold for twelve hours. Rinse well before roasting."
+          }
+        ],
+        "model_answer": "The pepper soup calls for 1 teaspoon of salt."
+      }
+    ]
+  }
+]

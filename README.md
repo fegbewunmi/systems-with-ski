@@ -16,6 +16,7 @@ The topics stand on their own. Start with whichever one you need.
 | Isolation | Two transactions at once: lost updates, dirty reads, and taking turns | [`system-design/isolation/`](system-design/isolation/) | Python 3 |
 | Consistency and durability | Declared rules are never broken, and a commit survives a crash | [`system-design/consistency-durability/`](system-design/consistency-durability/) | Python 3 |
 | Caching | Cache-aside, hits and misses, stale data, TTL, invalidation and LRU | [`system-design/caching/`](system-design/caching/) | Python 3 |
+| Database indexes | Full table scans, B-tree indexes, query plans, and what indexes cost on writes | [`system-design/indexes/`](system-design/indexes/) | Python 3 |
 
 ## AI engineering
 
@@ -28,6 +29,7 @@ The topics stand on their own. Start with whichever one you need.
 | Embeddings | How text becomes numbers, similarity scores, semantic search, and why similar is not correct | [`ai-engineering/embeddings/`](ai-engineering/embeddings/) | Python 3, sentence-transformers |
 | Context windows | Why a model "forgets": what the app sends, removed vs overlooked, and trimming strategies | [`ai-engineering/context-windows/`](ai-engineering/context-windows/) | Python 3, an API key |
 | MCP | The Model Context Protocol: host, client, server, and tools, resources and prompts | [`ai-engineering/mcp/`](ai-engineering/mcp/) | Python 3.10+, mcp |
+| Chunking | Splitting documents for retrieval: fixed size, overlap, and by structure | [`ai-engineering/chunking/`](ai-engineering/chunking/) | Python 3, sentence-transformers |
 
 The AI examples run without an API key. Each also has a short script for trying a real model with your own key.
 
