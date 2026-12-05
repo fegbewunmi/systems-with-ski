@@ -1,0 +1,28 @@
+{
+  "walk_ms": 200.0,
+  "asks": [
+    200.262,
+    0.007,
+    0.004,
+    0.001,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+  ],
+  "hits": 9,
+  "misses": 1,
+  "trips": 1,
+  "stale_answer": "3:00 pm",
+  "true_answer": "2:00 pm",
+  "after_invalidation": "2:00 pm",
+  "board_after_six": [
+    "opening hours",
+    "lion talk",
+    "gift shop",
+    "first aid",
+    "parking"
+  ]
+}
