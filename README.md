@@ -33,6 +33,7 @@ The topics stand on their own. Start with whichever one you need.
 | Chunking | Splitting documents for retrieval: fixed size, overlap, and by structure | [`ai-engineering/chunking/`](ai-engineering/chunking/) | Python 3, sentence-transformers |
 | Vector databases | Exact vs approximate search, recall, a small index in NumPy, and a real vector database | [`ai-engineering/vector-databases/`](ai-engineering/vector-databases/) | Python 3, sentence-transformers, chromadb |
 | Hybrid search and reranking | Keyword plus vector search, rank fusion, and a cross-encoder reranker | [`ai-engineering/hybrid-search-reranking/`](ai-engineering/hybrid-search-reranking/) | Python 3, sentence-transformers |
+| AI hallucinations | Next-token probabilities, temperature, abstention, and five ways to reduce wrong answers measured on a small open model | [`ai-engineering/hallucinations/`](ai-engineering/hallucinations/) | Python 3, transformers |
 
 The AI examples run without an API key. Each also has a short script for trying a real model with your own key.
 

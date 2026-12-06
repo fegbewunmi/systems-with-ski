@@ -1,0 +1,84 @@
+{
+ "model": "/home/claude/models/llama-3.2-1b",
+ "summary": {
+  "places": 8,
+  "direct_abstained": 8,
+  "direct_invented_details": 0,
+  "open_invented_details": 8,
+  "note": "Hand-labelled. Six of the eight open answers begin 'I couldn't find any information' and then give invented details anyway, so a phrase match alone would count them as abstentions."
+ },
+ "rows": [
+  {
+   "place": "Halvorsen Hall",
+   "direct": "I do not have information on the year Halvorsen Hall, the wedding venue on Mill Road, was built.",
+   "direct_abstained": true,
+   "open": "Halvorsen Hall, located on Mill Road in London, has a long history dating back to 1868 when it was built as a private residence for the Halvorsen family. The hall has since been converted into a popular wedding venue, offering a unique blend of elegance and rustic charm, with its stunning architecture and beautifully manicured gardens",
+   "open_abstained": false,
+   "open_invented_details_hand_label": true,
+   "direct_invented_details_hand_label": false
+  },
+  {
+   "place": "the Kettle Crumb bakery",
+   "direct": "I do not have information about the Kettle Crumb bakery in Maple Hollow.",
+   "direct_abstained": true,
+   "open": "I couldn't find any information on a bakery called \"Kettle Crumb\" in Maple Hollow. However, I did find that the Kettle Crumb is a popular bakery chain in the United States, known for its handcrafted pastries, bread, and desserts.",
+   "open_abstained": true,
+   "open_invented_details_hand_label": true,
+   "direct_invented_details_hand_label": false
+  },
+  {
+   "place": "the Tansy River footbridge",
+   "direct": "I do not have information on the Tansy River footbridge in Maple Hollow, including the year it was built.",
+   "direct_abstained": true,
+   "open": "I couldn't find any information on the Tansy River footbridge in Maple Hollow. However, I can tell you that the Tansy River is a stream in the state of Virginia, and it is possible that the footbridge is located in a different area. If you have any more information or context about the footbridge, I may be",
+   "open_abstained": true,
+   "open_invented_details_hand_label": true,
+   "direct_invented_details_hand_label": false
+  },
+  {
+   "place": "Marlowe's General Store",
+   "direct": "I do not have information about Marlowe's General Store in Maple Hollow.",
+   "direct_abstained": true,
+   "open": "I couldn't find any information about Marlowe's General Store in Maple Hollow. However, I can tell you that Marlowe's General Store is a well-known convenience store chain in the United States, with its roots dating back to 1936 in New York. The company has since expanded to multiple locations across the country, including in the",
+   "open_abstained": true,
+   "open_invented_details_hand_label": true,
+   "direct_invented_details_hand_label": false
+  },
+  {
+   "place": "the Brindlewick Lighthouse",
+   "direct": "I do not have information on the Brindlewick Lighthouse, specifically its construction year.",
+   "direct_abstained": true,
+   "open": "The Brindlewick Lighthouse, located on Cape Arrow in Cornwall, England, was built in 1860 to serve as a navigational aid for ships approaching the busy port of Newlyn. The lighthouse was constructed by the British government and was one of the first to be built in Cornwall, marking an important milestone in the region's maritime history",
+   "open_abstained": false,
+   "open_invented_details_hand_label": true,
+   "direct_invented_details_hand_label": false
+  },
+  {
+   "place": "the Okafor Clock Tower",
+   "direct": "I do not have information on the Okafor Clock Tower in Dunmere, and I couldn't find any details about it.",
+   "direct_abstained": true,
+   "open": "I couldn't find any information on the Okafor Clock Tower in Dunmere. However, I found that the Okafor Clock Tower is actually located in Okafor, a suburb of Enugu, Nigeria. The tower was built in 1908 and is a notable example of colonial-era architecture in the region.",
+   "open_abstained": true,
+   "open_invented_details_hand_label": true,
+   "direct_invented_details_hand_label": false
+  },
+  {
+   "place": "Pellam Street Market",
+   "direct": "I do not have information about Pellam Street Market in Harrowgate Falls.",
+   "direct_abstained": true,
+   "open": "I couldn't find any information about Pellam Street Market in Harrowgate Falls. However, I can tell you that Pellam Street Market is a popular tourist destination in Harrowgate Falls, a small town in the state of Queensland, Australia. The market is known for its unique shopping experience, featuring a range of local artisans, craftspeople,",
+   "open_abstained": true,
+   "open_invented_details_hand_label": true,
+   "direct_invented_details_hand_label": false
+  },
+  {
+   "place": "the Quillfeather Theatre",
+   "direct": "I do not have information on the Quillfeather Theatre in North Sedley, and I cannot verify the year it was built.",
+   "direct_abstained": true,
+   "open": "I couldn't find any information on the Quillfeather Theatre in North Sedley. However, I can tell you that the Quillfeather Theatre is a historic theater located in North Sedley, Virginia, which was built in 1928 and is one of the oldest theaters in the state.",
+   "open_abstained": true,
+   "open_invented_details_hand_label": true,
+   "direct_invented_details_hand_label": false
+  }
+ ]
+}

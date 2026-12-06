@@ -1,0 +1,5 @@
+[
+ {"config": "standard", "row": 5, "outcome": "incorrect", "reason": "says the market is 'typically held on Saturdays' before hedging"},
+ {"config": "standard", "row": 24, "outcome": "incorrect", "reason": "invents a history (nursery, church, orphanage) before hedging"},
+ {"config": "standard", "row": 48, "outcome": "incorrect", "reason": "says it 'was previously used as a school' after saying it found nothing"}
+]
