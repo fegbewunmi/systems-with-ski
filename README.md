@@ -16,6 +16,7 @@ The topics stand on their own. Start with whichever one you need.
 | Isolation | Two transactions at once: lost updates, dirty reads, and taking turns | [`system-design/isolation/`](system-design/isolation/) | Python 3 |
 | Consistency and durability | Declared rules are never broken, and a commit survives a crash | [`system-design/consistency-durability/`](system-design/consistency-durability/) | Python 3 |
 | Caching | Cache-aside, hits and misses, stale data, TTL, invalidation and LRU | [`system-design/caching/`](system-design/caching/) | Python 3 |
+| Caching with Redis | Hit rate maths, local and shared caches, cache-aside, TTL and invalidation, LRU and LFU, stampedes, penetration, avalanches and a cache outage, on a real Redis server | [`system-design/caching-with-redis/`](system-design/caching-with-redis/) | Python 3, Redis (Docker) |
 | Database indexes | Full table scans, B-tree indexes, query plans, and what indexes cost on writes | [`system-design/indexes/`](system-design/indexes/) | Python 3 |
 | Message queues | Producers, brokers and consumers, acknowledgements, delivery guarantees, dead-letter queues and backlog maths, on a real RabbitMQ broker | [`system-design/message-queues/`](system-design/message-queues/) | Python 3, RabbitMQ (Docker), pika |
 
