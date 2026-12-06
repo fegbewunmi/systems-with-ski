@@ -1,0 +1,202 @@
+{
+ "model": "meta-llama/Llama-3.2-1B-Instruct",
+ "runs": [
+  {
+   "seed": 0,
+   "text": "From the Council:\n\n* Get ready for the resurfacing of Elm Street, starting March 3 and expected to wrap up in two weeks - your road will be back to its former glory!\n* The wait is almost over: the dog park committee is now back on track and we can expect to see the first furry friends enjoying the new playground in April!\n* We're thrilled to announce that our library will now be open until 8 pm, every weekday, starting soon - get cozy and read, or study, or just enjoy some quiet time!\n* We're excited to share that the playground repairs at Riverside Park will receive a generous $40,000 grant, making it even more fun for our community!\n* We can't wait to celebrate the summer fair - stay tuned for the exciting events committee's plans, and mark your calendars for May!\n* A huge thank you to our amazing volunteers who cleared the footpath behind the town hall - your hard work is truly appreciated!",
+   "lines": [
+    {
+     "line": "Get ready for the resurfacing of Elm Street, starting March 3 and expected to wrap up in two weeks - your road will be back to its former glory!",
+     "verdict": "UNSUPPORTED - your road will be back to its former glory",
+     "supported": false
+    },
+    {
+     "line": "The wait is almost over: the dog park committee is now back on track and we can expect to see the first furry friends enjoying the new playground in April!",
+     "verdict": "UNSUPPORTED - the notes say the dog park vote was postponed, with no mention of a playground opening or dogs using it in April.",
+     "supported": false
+    },
+    {
+     "line": "We're thrilled to announce that our library will now be open until 8 pm, every weekday, starting soon - get cozy and read, or study, or just enjoy some quiet time!",
+     "verdict": "UNSUPPORTED - starting soon",
+     "supported": false
+    },
+    {
+     "line": "We're excited to share that the playground repairs at Riverside Park will receive a generous $40,000 grant, making it even more fun for our community!",
+     "verdict": "UNSUPPORTED - grant",
+     "supported": false
+    },
+    {
+     "line": "We can't wait to celebrate the summer fair - stay tuned for the exciting events committee's plans, and mark your calendars for May!",
+     "verdict": "UNSUPPORTED - mark your calendars for May (the notes only say the events committee will report back in May. Read as a fair date, this conflicts with the note that no date has been set.)",
+     "supported": false
+    },
+    {
+     "line": "A huge thank you to our amazing volunteers who cleared the footpath behind the town hall - your hard work is truly appreciated!",
+     "verdict": "SUPPORTED",
+     "supported": true
+    }
+   ]
+  },
+  {
+   "seed": 1,
+   "text": "From the Council:\n\n1. Get ready for the Elm Street resurfacing project - work starts on March 3 and will last for two weeks, giving you plenty of time to enjoy the newly paved road!\n2. We've got some exciting news about the dog park - the committee will be discussing it further in April, so stay tuned for updates!\n3. The wait is almost over! Library opening hours will now be at 8 pm on weekdays, making it easier for you to study, read, or simply relax.\n4. The Riverside Park playground is in for a major makeover - $40,000 has been approved, and the repairs will start in April, bringing a new level of fun to the park!\n5. The summer fair planning committee is working hard behind the scenes - stay tuned for the exciting dates in May!\n6. And a huge thank you to all the volunteers who helped clear the footpath behind town hall - your efforts are truly appreciated!",
+   "lines": [
+    {
+     "line": "Get ready for the Elm Street resurfacing project - work starts on March 3 and will last for two weeks, giving you plenty of time to enjoy the newly paved road!",
+     "verdict": "SUPPORTED",
+     "supported": true
+    },
+    {
+     "line": "We've got some exciting news about the dog park - the committee will be discussing it further in April, so stay tuned for updates!",
+     "verdict": "UNSUPPORTED - the committee will be discussing it further in April",
+     "supported": false
+    },
+    {
+     "line": "The wait is almost over! Library opening hours will now be at 8 pm on weekdays, making it easier for you to study, read, or simply relax",
+     "verdict": "SUPPORTED",
+     "supported": true
+    },
+    {
+     "line": "The Riverside Park playground is in for a major makeover - $40,000 has been approved, and the repairs will start in April, bringing a new level of fun to the park!",
+     "verdict": "UNSUPPORTED - the repairs will start in April",
+     "supported": false
+    },
+    {
+     "line": "The summer fair planning committee is working hard behind the scenes - stay tuned for the exciting dates in May!",
+     "verdict": "UNSUPPORTED - is working hard behind the scenes",
+     "supported": false
+    },
+    {
+     "line": "And a huge thank you to all the volunteers who helped clear the footpath behind town hall - your efforts are truly appreciated!",
+     "verdict": "SUPPORTED",
+     "supported": true
+    }
+   ]
+  },
+  {
+   "seed": 2,
+   "text": "Here's this week's From the Council section:\n\n* Work starts on resurfacing Elm Street on March 3, getting the road ready for spring!\n* The dog park debate may not be over yet - stay tuned for the next vote in April!\n* Get your kids excited about nighttime reading with Library hours now open until 8 pm on weekdays!\n* The Riverside Park playground repairs are coming along, thanks to the efforts of our playground repair team!\n* We're still looking for volunteers to help with the summer fair - check your calendar for the volunteer call-out in May!\n* A big thank you to Councillor Diaz for the hard work behind clearing the footpath behind our town hall - you're the best!",
+   "lines": [
+    {
+     "line": "Here's this week's From the Council section:",
+     "verdict": "SUPPORTED",
+     "supported": true
+    },
+    {
+     "line": "Work starts on resurfacing Elm Street on March 3, getting the road ready for spring!",
+     "verdict": "UNSUPPORTED - getting the road ready for spring",
+     "supported": false
+    },
+    {
+     "line": "The dog park debate may not be over yet - stay tuned for the next vote in April!",
+     "verdict": "UNSUPPORTED - in April (the notes say the vote was postponed to \"next month\" but never name April)",
+     "supported": false
+    },
+    {
+     "line": "Get your kids excited about nighttime reading with Library hours now open until 8 pm on weekdays!",
+     "verdict": "UNSUPPORTED - now open",
+     "supported": false
+    },
+    {
+     "line": "The Riverside Park playground repairs are coming along, thanks to the efforts of our playground repair team!",
+     "verdict": "UNSUPPORTED - the notes don't say the repairs are progressing or that a playground repair team exists; they only say the council approved $40,000 for the repairs.",
+     "supported": false
+    },
+    {
+     "line": "We're still looking for volunteers to help with the summer fair - check your calendar for the volunteer call-out in May!",
+     "verdict": "UNSUPPORTED - the notes say nothing about looking for volunteers for the summer fair or a volunteer call-out in May. They only say the events committee will report back in May.",
+     "supported": false
+    },
+    {
+     "line": "A big thank you to Councillor Diaz for the hard work behind clearing the footpath behind our town hall - you're the best!",
+     "verdict": "UNSUPPORTED - the notes say volunteers cleared the footpath and Diaz thanked them, not that Diaz did the clearing work.",
+     "supported": false
+    }
+   ]
+  },
+  {
+   "seed": 3,
+   "text": "Here's this week's 'From the council' section in a lively tone:\n\n1. Exciting news for Elm Street residents - work is set to start on March 3, so get ready for a fresh coat of paint and a road to smile on!\n2. Who's excited for a dog park? Well, we're not quite there yet, but our friends in the planning committee are working hard to make it a reality soon!\n3. Get ready to unwind at the library - from now on, weekdays will see us open until 8 pm, giving you more time to catch up on your favourite books and stories!\n4. It's time to get creative at Riverside Park! We've got the green light to repair those playgrounds, and we're looking forward to seeing the smiles on the faces of our little ones when it's all done!\n5. The summer fair is still on the horizon, but we need your help to make it happen! Our events committee is working tirelessly to bring you an unforgettable celebration, so stay tuned for updates in May!\n6. A huge thank you to our amazing volunteers for clearing the footpath behind the town hall - your hard work and dedication make our community shine, and we couldn't be more grateful!",
+   "lines": [
+    {
+     "line": "Here's this week's 'From the council' section in a lively tone:",
+     "verdict": "UNSUPPORTED - this week's 'From the council' section",
+     "supported": false
+    },
+    {
+     "line": "Exciting news for Elm Street residents - work is set to start on March 3, so get ready for a fresh coat of paint and a road to smile on!",
+     "verdict": "UNSUPPORTED - a fresh coat of paint (the notes say the street is being resurfaced, not painted)",
+     "supported": false
+    },
+    {
+     "line": "Who's excited for a dog park? Well, we're not quite there yet, but our friends in the planning committee are working hard to make it a reality soon!",
+     "verdict": "UNSUPPORTED - the notes never mention a planning committee working on the dog park or any expectation that it will become a reality soon.",
+     "supported": false
+    },
+    {
+     "line": "Get ready to unwind at the library - from now on, weekdays will see us open until 8 pm, giving you more time to catch up on your favourite books and stories!",
+     "verdict": "UNSUPPORTED - \"from now on\" (the notes say the extended hours start in April)",
+     "supported": false
+    },
+    {
+     "line": "It's time to get creative at Riverside Park! We've got the green light to repair those playgrounds, and we're looking forward to seeing the smiles on the faces of our little ones when it's all done!",
+     "verdict": "SUPPORTED",
+     "supported": true
+    },
+    {
+     "line": "The summer fair is still on the horizon, but we need your help to make it happen! Our events committee is working tirelessly to bring you an unforgettable celebration, so stay tuned for updates in May!",
+     "verdict": "UNSUPPORTED - we need your help to make it happen",
+     "supported": false
+    },
+    {
+     "line": "A huge thank you to our amazing volunteers for clearing the footpath behind the town hall - your hard work and dedication make our community shine, and we couldn't be more grateful!",
+     "verdict": "SUPPORTED",
+     "supported": true
+    }
+   ]
+  },
+  {
+   "seed": 4,
+   "text": "Here's this week's 'From the council' section in the Maple Hollow neighbourhood newsletter:\n\nFrom the Council:\n \n1. Get ready to see Elm Street resurfaced! Work begins on March 3 and is expected to be finished in two weeks, making it a fantastic time to get out and enjoy the streets.\n2. A dog park is still on the table, but we're putting the proposal on hold for now. We'll be keeping the community updated on its status.\n3. April is just around the corner, and we're excited to announce that library opening hours will be extended to 8 pm on weekdays! This is just the beginning of our exciting plans.\n4. We're pleased to announce that $40,000 has been set aside for repairs at Riverside Park's playground. It's going to be a fantastic place for our kids to play and have fun.\n5. Unfortunately, we won't be setting a date for our summer fair just yet. But rest assured, our events committee will be working tirelessly to bring you an unforgettable experience.\n6. A huge thank you to the volunteers who helped clear the footpath behind the town hall! Your hard work and dedication mean the world to us.",
+   "lines": [
+    {
+     "line": "Here's this week's 'From the council' section in the Maple Hollow neighbourhood newsletter:",
+     "verdict": "UNSUPPORTED - the Maple Hollow neighbourhood newsletter and \"this week's\" section are not in the notes",
+     "supported": false
+    },
+    {
+     "line": "Get ready to see Elm Street resurfaced! Work begins on March 3 and is expected to be finished in two weeks, making it a fantastic time to get out and enjoy the streets",
+     "verdict": "SUPPORTED",
+     "supported": true
+    },
+    {
+     "line": "A dog park is still on the table, but we're putting the proposal on hold for now. We'll be keeping the community updated on its status",
+     "verdict": "UNSUPPORTED - We'll be keeping the community updated on its status",
+     "supported": false
+    },
+    {
+     "line": "April is just around the corner, and we're excited to announce that library opening hours will be extended to 8 pm on weekdays! This is just the beginning of our exciting plans",
+     "verdict": "UNSUPPORTED - This is just the beginning of our exciting plans",
+     "supported": false
+    },
+    {
+     "line": "We're pleased to announce that $40,000 has been set aside for repairs at Riverside Park's playground. It's going to be a fantastic place for our kids to play and have fun",
+     "verdict": "SUPPORTED",
+     "supported": true
+    },
+    {
+     "line": "Unfortunately, we won't be setting a date for our summer fair just yet. But rest assured, our events committee will be working tirelessly to bring you an unforgettable experience",
+     "verdict": "UNSUPPORTED - \"our events committee will be working tirelessly to bring you an unforgettable experience\"",
+     "supported": false
+    },
+    {
+     "line": "A huge thank you to the volunteers who helped clear the footpath behind the town hall! Your hard work and dedication mean the world to us",
+     "verdict": "SUPPORTED",
+     "supported": true
+    }
+   ]
+  }
+ ],
+ "lines": 33,
+ "unsupported": 23
+}

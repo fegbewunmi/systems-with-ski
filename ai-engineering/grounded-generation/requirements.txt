@@ -1,0 +1,4 @@
+pytest
+# small_model.py only:
+# torch
+# transformers
