@@ -35,6 +35,7 @@ The topics stand on their own. Start with whichever one you need.
 | Hybrid search and reranking | Keyword plus vector search, rank fusion, and a cross-encoder reranker | [`ai-engineering/hybrid-search-reranking/`](ai-engineering/hybrid-search-reranking/) | Python 3, sentence-transformers |
 | AI hallucinations | Next-token probabilities, temperature, abstention, and five ways to reduce wrong answers measured on a small open model | [`ai-engineering/hallucinations/`](ai-engineering/hallucinations/) | Python 3, transformers |
 | Grounded generation | Structured claims with sources and quotes, and three checks: citation validity, quote verification, claim support | [`ai-engineering/grounded-generation/`](ai-engineering/grounded-generation/) | Python 3, Anthropic API key |
+| RAG vs fine-tuning | Prompting, RAG, a LoRA fine-tune and both together, compared on held-out questions with one small model | [`ai-engineering/rag-vs-fine-tuning/`](ai-engineering/rag-vs-fine-tuning/) | Python 3, transformers, peft |
 
 The AI examples run without an API key. Each also has a short script for trying a real model with your own key.
 

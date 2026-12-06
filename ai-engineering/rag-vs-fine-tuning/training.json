@@ -1,0 +1,71 @@
+{
+ "model_parameters": 1235814400,
+ "trained_parameters": 851968,
+ "training_examples": 102,
+ "epochs": 2,
+ "minutes": 5.1,
+ "train_loss": [
+  {
+   "epoch": 1,
+   "example": 17,
+   "train_loss": 3.1122
+  },
+  {
+   "epoch": 1,
+   "example": 34,
+   "train_loss": 2.2605
+  },
+  {
+   "epoch": 1,
+   "example": 51,
+   "train_loss": 1.5988
+  },
+  {
+   "epoch": 1,
+   "example": 68,
+   "train_loss": 1.0385
+  },
+  {
+   "epoch": 1,
+   "example": 85,
+   "train_loss": 0.4967
+  },
+  {
+   "epoch": 1,
+   "example": 102,
+   "train_loss": 0.321
+  },
+  {
+   "epoch": 2,
+   "example": 17,
+   "train_loss": 0.1915
+  },
+  {
+   "epoch": 2,
+   "example": 34,
+   "train_loss": 0.1281
+  },
+  {
+   "epoch": 2,
+   "example": 51,
+   "train_loss": 0.1408
+  },
+  {
+   "epoch": 2,
+   "example": 68,
+   "train_loss": 0.1527
+  },
+  {
+   "epoch": 2,
+   "example": 85,
+   "train_loss": 0.1073
+  },
+  {
+   "epoch": 2,
+   "example": 102,
+   "train_loss": 0.043
+  }
+ ],
+ "heldout_loss_before": 3.1782,
+ "heldout_loss_after": 0.0061
+}
