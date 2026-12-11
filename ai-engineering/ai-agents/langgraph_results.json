@@ -1,0 +1,33 @@
+{
+  "run": {
+    "model_calls": 3,
+    "answer": "Your order A-1042 (Court Classic sneakers, size 10) was marked delivered yesterday at 4:12 pm. The carrier says it was left at the front desk in **Building B** and received by reception. Your shipping address is Building A, and the driver noted the Building A door was locked.\n\nPlease check with the Building B front desk to see whether the parcel is there. If you can't find it, tell me and I can pass this to our support team for a follow-up with the carrier.",
+    "checkpoints_saved": 7
+  },
+  "approve": {
+    "paused_for_approval": true,
+    "waiting_at": [
+      "tools"
+    ],
+    "request": {
+      "needs_approval": "refund",
+      "order_id": "A-0990",
+      "amount": 74.0
+    },
+    "refunds_paid_while_paused": 0,
+    "model_calls_before_pause": 2,
+    "refunds_paid_after_approval": 1,
+    "model_calls_total": 3,
+    "answer": "Your refund of $74.00 for order A-0990 has been processed to your original payment method (refund ID R-0001)."
+  },
+  "crash": {
+    "first_process_exit_code": 1,
+    "model_calls_saved_before_crash": 1,
+    "next_step_at_restart": [
+      "tools"
+    ],
+    "model_calls_total": 3,
+    "model_calls_after_restart": 2,
+    "answer": "Your order A-1042 (Court Classic sneakers, size 10) shows as delivered yesterday at 4:12 pm. The carrier says it was left at the front desk in **Building B**, received by reception. Your shipping address is **Building A**, and the driver noted that the Building A door was locked.\n\nPlease check with the reception desk in Building B to see if they have the parcel. If they don't, reply here and I'll escalate it to our team for a trace."
+  }
+}

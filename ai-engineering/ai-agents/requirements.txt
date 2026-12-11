@@ -1,0 +1,3 @@
+pytest
+langgraph
+langgraph-checkpoint-sqlite
