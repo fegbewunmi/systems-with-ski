@@ -25,7 +25,7 @@ The topics stand on their own. Start with whichever one you need.
 
 | Topic | What it covers | Code | Needs |
 | --- | --- | --- | --- |
-| What is an LLM? | How a language model writes one token at a time, and why it can be confidently wrong | [`ai-engineering/what-is-an-llm/`](ai-engineering/what-is-an-llm/) | Python 3 |
+| What is an LLM? | Tokens, logits, attention, the three training stages and temperature, measured on a real 1B-parameter model running locally | [`ai-engineering/what-is-an-llm/`](ai-engineering/what-is-an-llm/) | Python 3, PyTorch, Transformers |
 | What is an AI agent? | Fixed software vs a chatbot vs an agent on the same customer message | [`ai-engineering/what-is-an-ai-agent/`](ai-engineering/what-is-an-ai-agent/) | Python 3 |
 | AI agents: build one, break it, and know when not to | A complete agent in plain Python with a real model: the loop, the harness, state, limits and fallbacks, model retries vs code retries, tool safety, agent vs workflow, and a LangGraph version with checkpointing and approval | [`ai-engineering/ai-agents/`](ai-engineering/ai-agents/) | Python 3, an Anthropic API key, LangGraph (optional) |
 | Tool calling | How a model asks for a function to be run, and who actually runs it | [`ai-engineering/tool-calling/`](ai-engineering/tool-calling/) | Python 3 |
