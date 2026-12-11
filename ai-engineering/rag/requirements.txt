@@ -1,3 +1,3 @@
-numpy
+chromadb
 sentence-transformers
-httpx
+rank-bm25

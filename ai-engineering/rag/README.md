@@ -1,146 +1,203 @@
-# RAG: how AI answers from your own documents
+# RAG: how retrieval-augmented generation works
 
 Video: on the [Systems with Ski](https://www.youtube.com/@SystemsWithSki) channel
 Prerequisites: [What is an LLM?](../what-is-an-llm/)
 
 ## What you will learn
 
-- Why a language model doesn't know what's in your documents.
-- What retrieval-augmented generation (RAG) is, and its two phases.
-- What chunks, embeddings and an index are.
-- Why searching by meaning finds passages that use different words.
-- Where RAG goes wrong, what it costs, and when not to use it.
+- Why a model cannot answer from documents it was never given, and why pasting in everything stops working as the documents grow.
+- The two pipelines of a RAG system: ingestion (chunk, embed, store) and query (embed, retrieve, build the prompt, generate).
+- Why search by meaning finds a passage that shares no words with the question.
+- How to measure retrieval and answers separately: hit rate@K, recall@K, MRR, answer correctness, faithfulness.
+- Four ways it fails, and a measured fix or mitigation for each.
+- What RAG saves in input tokens, what it adds, and when it is the wrong tool.
 
 ## The idea
 
-A language model's built-in knowledge comes from its training. It can also use whatever is put
-in front of it as context. Your own documents are in neither, unless you put them there.
+A language model knows what it learned in training and what you put in front of it. Your own
+documents are in neither, unless you put them there. Retrieval-augmented generation (RAG) finds the
+few passages that matter for a question, adds them to the prompt, and has the model answer from them.
 
-RAG puts the right part there. Before the model answers, the system **retrieves** the few
-passages that matter, **augments** the prompt with them, and then the model **generates** the
-answer from those passages.
+```
+INGESTION (ahead of time, and again when a document changes)
 
-There is more than one way to do the retrieving. This lesson shows the most common one, built
-on embeddings (often called vector-based RAG). It has two phases.
+  documents  ->  chunking  ->  embedding  ->  vector database
+  handbook       passages      vectors        Chroma
 
-**Phase 1: prepare the documents** (before any question)
+QUERY (for every question)
 
-1. **Chunk.** Cut the documents into smaller passages. A good chunk holds one complete piece
-   of information, with enough around it to make sense on its own.
-2. **Embed.** An embedding model turns each chunk into a long list of numbers, called an
-   embedding. Chunks with similar meaning get similar numbers.
-3. **Index.** Store each chunk with its embedding somewhere you can search. A vector database
-   is one popular way to do that.
-
-**Phase 2: answer a question** (every time)
-
-1. Embed the question with the same embedding model.
-2. Retrieve the chunks whose embeddings are closest to it.
-3. Put those chunks in the prompt, with the question and an instruction to use only them.
-4. The model generates the answer.
-
-The model doesn't get smarter. It gets the right page.
-
-## The example
-
-`rag.py` is the whole pipeline in one file, with no framework, so every step is visible.
-`care_binder/` holds six short care sheets for a made-up plant shop (19 chunks in total).
-
-| Step | In the code |
-|---|---|
-| Chunk | `chunk()`: one chunk per paragraph, with the document title kept on each |
-| Embed | `SentenceEmbedder`: the `all-MiniLM-L6-v2` model, 384 numbers per text |
-| Index | `Index`: chunks stored next to their embeddings in a NumPy array |
-| Retrieve | `Index.search()`: cosine similarity, nearest `k` |
-| Add to the prompt | `build_prompt()` |
-| Generate | `answer()`, which calls any model you pass in |
-
-```bash
-python3 -m venv .venv && source .venv/bin/activate    # a clean environment avoids version clashes
-pip install -r requirements.txt
-
-python -m unittest test_rag -v          # the pipeline's own logic, no downloads needed
-python run_demo.py                       # retrieval on five questions, no API key needed
-python -m unittest -v                    # everything, including retrieval by meaning
-
-export MODEL_NAME=<a model you have access to>
-export ANTHROPIC_API_KEY=...             # or OPENAI_API_KEY
-python run_demo.py                       # also asks the model, with and without retrieval
+  question  ->  embedding  ->  retrieval  ->  augment  ->  LLM  ->  answer
+  user input    query vector   top-k          build the    generate  with sources
+                               passages       prompt
 ```
 
-The first run downloads the embedding model (about 90 MB).
+More advanced pipelines add steps around retrieval: query rewriting before it, hybrid (keyword
+plus embedding) search inside it, reranking after it, and metadata filters for status, dates and
+access. This lesson measures three of those.
 
-What the tests cover:
+## The code
 
-- **Chunking:** one chunk per paragraph, title kept, the whole binder indexed.
-- **Retrieval:** the right chunk is in the top three, results come back in order, and a
-  similar-but-wrong chunk (the Christmas cactus) is retrieved alongside the right one.
-- **Missing information:** a question the binder doesn't cover scores low everywhere, and
-  the system says it can't find it without asking the model to guess.
-- **Prompt:** it holds the retrieved notes, the question and the instruction, and leaves
-  unrelated chunks out.
-- **Meaning:** with the real embedding model, "My plant hasn't gotten any bigger in months"
-  finds the note about stunted growth.
+`rag.py` is the whole pipeline, about 100 lines. The core of each stage:
 
-## A real run
+```python
+# chunk: one passage per paragraph, with the file's title kept on each
+def chunk_file(path, **metadata):
+    paragraphs = [p.strip() for p in open(path).read().split("\n\n") if p.strip()]
+    title, name = paragraphs[0].lstrip("# "), os.path.basename(path)
+    return [{"id": f"{name}#{i}", "text": f"{title}: {p}", "source": name, **metadata}
+            for i, p in enumerate(paragraphs[1:], 1)]
 
-`demo_output.json` is the exact output of one run on 2026-12-05, with `all-MiniLM-L6-v2` for
-embeddings and `claude-haiku-5-5` for answers. Answers vary from run to run.
+# embed and store
+index.db.add(ids=..., documents=..., embeddings=embed(texts), metadatas=...)
 
-Top three chunks retrieved for each question, with their similarity scores:
+# retrieve
+index.db.query(query_embeddings=embed([question]), n_results=k, where={"status": "current"})
 
-| Question | 1st | 2nd | 3rd |
-|---|---|---|---|
-| How often do I water my cactus? | 0.83 desert cactus (watering) | 0.73 Christmas cactus (watering) | 0.58 cactus soil (repotting) |
-| My plant hasn't gotten any bigger in months. | 0.47 stunted growth (feeding) | 0.43 no feeding in winter (feeding) | 0.38 ferns (watering) |
-| There are little cobwebs under the leaves. | 0.63 spider mites (pests) | 0.47 pale new leaves (feeding) | 0.45 fungus gnats (pests) |
-| Can I bring a plant back if I change my mind? | 0.48 returns (shop) | 0.35 leaning plant (light) | 0.30 ferns (watering) |
-| What is the capital of France? | 0.10 | 0.09 | 0.09 |
+# build the prompt
+f"Handbook passages:\n\n{passages}\n\nCustomer question: {question}"
+```
 
-What to notice:
+## Run it
 
-- **The right chunk came first every time**, and the question about France scored far below
-  the 0.3 cutoff, so the system answered "I can't find that in the care binder" without
-  asking the model.
-- **The Christmas cactus came back second** for the cactus question. The model handled it by
-  answering for both kinds: "It depends on the type of cactus".
-- **Different words, same meaning.** The growth question shares no key words with the
-  "stunted growth" note and still found it, though with a lower score (0.47) than the
-  questions that share words with their answers.
-- **With and without retrieval.** Asked about cobwebs with no notes, the model said they were
-  "likely the work of small spiders" and "usually harmless". With the binder's passage in the
-  prompt it said spider mites, and gave the shop's treatment.
-- **The third chunk is often filler.** For the returns question, a note about ferns scraped
-  in at 0.30. Asking for three chunks means you get three, relevant or not.
+```bash
+pip install -r requirements.txt
+python3 -m unittest -v                          # 19 tests. No model, download or key needed
+ANTHROPIC_API_KEY=... python3 rag.py            # one question, end to end
+ANTHROPIC_API_KEY=... python3 experiments.py    # every number in the video, written to results.json
+```
 
-## Trade-offs
+- `handbook/` is a nine-file Sole Street handbook (44 passages). `archive/` holds an out-of-date
+  policy and `staff/` an internal document, both used in the failure cases. **All of it is synthetic,
+  written for this lesson.**
+- `evaluate.py` has the 24 test questions (also synthetic), the metrics, and four other retrievers
+  to compare with plain embedding search.
+- `answer_review.json` is my hand review of the 24 generated answers.
+- `map_2d.json` is the two-dimensional picture of the 44 embeddings drawn on the wall map in the video (the first two principal components, which keep 23% of the variation).
 
-- **It can retrieve the wrong thing.** A chunk can look similar to the question and still be
-  the wrong one. An index that isn't updated when the documents change returns old answers.
-- **The model can misuse the right thing.** Even with the right chunks it can ignore one,
-  misread one, or blend two.
-- **It costs an extra step.** Every question needs a search first, and the index has to be
-  kept up to date.
-- **Meaning search isn't always the best search.** For exact things, like a product code or a
-  Latin name, matching words often works better. Many systems use both.
+Embedding model: `all-MiniLM-L6-v2` (384 numbers per passage), run locally. Vector database: Chroma,
+in memory. Language model: `claude-haiku-5-5`. Reranker: `ms-marco-MiniLM-L-6-v2`, run locally.
 
-RAG lowers the chance of a made-up answer. It doesn't remove it.
+## What I measured
 
-## When to use it
+Run on 2026-12-11. Ten runs per case unless stated.
 
-- **Use RAG** when the answers live in your own documents, and those documents are too big to
-  paste into a prompt or change often.
-- **Skip it** when the document is short enough to hand over whole, or the model's built-in
-  knowledge is enough for the job.
-- **Use a tool instead** when the answer is a live value, such as a stock count. See
-  [Tool calling](../tool-calling/).
-- **Fine-tuning** changes how a model behaves. It isn't a reliable way to keep facts current.
+### One question, end to end
 
-## Try it
+| | Result |
+|---|---|
+| No retrieval: "How long do I have to send shoes back?" | 10 of 10 said they did not have the return window. None gave a number |
+| With retrieval (top 3) | Top passage `returns.md#1` at 0.740, then 0.540 and 0.523. 10 of 10 answered 14 days. 283 input tokens |
+| Whole handbook in the prompt | 2,428 input tokens. Correct in 5 of 5 |
+| Input tokens saved by retrieval | 88% |
+| "Do you deliver to Toronto?" | The "United States and Canada" passage ranked first |
 
-1. Add a new care sheet to `care_binder/`, run `run_demo.py` again, and ask a question about
-   it. What did you have to rebuild?
-2. Change `k` from 3 to 1 in `answer()`. Does any answer change? Why might one chunk not be enough?
-3. Lower `MIN_SCORE` to 0. What happens to the question about France?
-4. Change `chunk()` to split on sentences instead of paragraphs. Which answers lose the
-   context they needed?
+The 88% is input tokens only. RAG also adds an embedding model, a vector database, an indexing job
+and a search step that can miss.
+
+### Retrieval
+
+| Metric | What it measures |
+|---|---|
+| Hit rate@K | Whether at least one relevant passage is in the top K |
+| Recall@K | The share of the relevant passages that are in the top K |
+| MRR | How high the first relevant passage is ranked: 1 for first, 0.5 for second, and so on, averaged |
+
+With one labelled passage per question, hit rate and recall are the same number. They differ when a
+question needs several passages.
+
+On the 20 single-passage questions, embedding search scored hit rate@1 0.60, @3 0.95, @5 1.00, MRR 0.78.
+
+On all 24 questions (20 single-passage, 4 that need two passages):
+
+| Retriever | Hit rate@1 | Hit rate@3 | Recall@3 | MRR |
+|---|---|---|---|---|
+| Embedding search | 0.67 | 0.96 | 0.90 | 0.81 |
+| Keyword search (BM25) | 0.46 | 0.63 | 0.54 | 0.55 |
+| Hybrid (the two fused) | 0.63 | 0.83 | 0.77 | 0.72 |
+| Embedding search, then reranking the top 10 | 0.79 | 0.92 | 0.90 | 0.87 |
+| Query rewriting, then embedding search | 0.79 | 1.00 | 1.00 | 0.90 |
+
+Hybrid search did not help on this test set. The customers' wording rarely matches the handbook's,
+so the keyword half added noise. That is a result for this small handbook and these questions, not a
+verdict on hybrid search. The [hybrid search lesson](../hybrid-search-reranking/) shows where it earns
+its place.
+
+### Answers (top 3 passages, read by hand)
+
+- **Correct:** is the answer right?
+- **Faithful:** is everything it says supported by the passages it was given?
+
+Of the 20 single-passage answers: 18 correct and complete, 1 correct but incomplete, 1 "I don't
+know", 0 invented. All 20 faithful. Of the 4 two-passage questions: 2 complete, 2 half answered.
+
+### Four failures
+
+| Failure | What happened | What helped |
+|---|---|---|
+| A miss: "The sole is peeling off after three months." | The warranty passage ranked 5th, behind four passages on shoe care. The model said it did not know | Reranking and query rewriting each moved it to 1st, and the answer became correct. Hybrid search did not find it |
+| Too few passages: a question about Canada delivery and return shipping | With 1 or 3 passages: hit rate 1, recall 0.5, half an answer. With 5: recall 1, full answer in 5 of 5. Input tokens 191, 313, 433 | Choose K by testing. Rewriting or splitting the question also helps |
+| Nothing to find: "Do you price match other shops?" | Search still returned three passages, top score 0.371. A question that does have an answer scored 0.361 | A score cutoff is unreliable. The instruction to answer only from the passages worked: 10 of 10 said they did not know |
+| A stale document in the index | The 2025 policy (30 days) outranked the current one, 0.726 to 0.714. 10 of 10 answers reported two conflicting windows | A `status: current` filter: 14 days in 10 of 10 |
+
+### Keeping the index correct
+
+Every passage carries labels: `source`, `version`, `effective_from`, `status`, `audience`.
+
+- **A document changes:** `Index.replace_document` deletes its old passages and adds the new ones. The count stays at 44 and the next search returns the new text.
+- **A document is retired:** `Index.remove_document`, or mark it archived and filter on `status`.
+- **Not everyone may see everything:** with no filter, "What discount do staff get?" returns the staff document. With `where={"audience": "public"}` it does not. Apply the filter in the search, from the user's real permissions, never from the prompt.
+
+## Limits of this demonstration
+
+- The handbook is small and I wrote it. Real document sets are larger, messier and repetitive, and retrieval numbers there will be lower.
+- I also wrote the test questions and labelled the relevant passages. They are not real customer data.
+- I judged correctness and faithfulness by reading. On a larger set you would need a rubric, a second reader or an automated judge that you have checked against people.
+- One embedding model, one language model, one reranker.
+- The similarity scores are specific to this embedding model. The point that a fixed cutoff is unreliable is general.
+- Query rewriting is not deterministic. The rewritten query for the peeling-sole question differed slightly between runs.
+- Times depend on the machine and are not the point of the lesson.
+
+## When not to use RAG
+
+- The documents are small and stable enough to put in the prompt whole.
+- The answer is live data (where an order is right now). Use a [tool](../tool-calling/).
+- You want to change how the model writes or behaves. That is instructions or [fine-tuning](../rag-vs-fine-tuning/).
+
+## Check yourself
+
+1. What do the three words in retrieval-augmented generation each refer to?
+2. Which steps happen before any question is asked, and when do they have to be repeated?
+3. Why must the question be embedded with the same model as the passages?
+4. Hit rate@3 was 0.95 and hit rate@1 was 0.60. Which matters more if you send three passages?
+5. For the Canada question, hit rate@3 was 1 and recall@3 was 0.5. What does each number tell you?
+6. The warranty question failed. Was that a retrieval problem or a generation problem? How can you tell?
+7. What is the difference between a correct answer and a faithful one? Can an answer be faithful and wrong?
+8. Why is a score cutoff an unreliable way to detect a question the documents can't answer?
+9. What fixed the stale policy problem, and where did the fix live?
+
+## Interview questions
+
+1. Walk me through what happens between a user's question and the answer in a RAG system.
+2. Your RAG assistant gives a wrong answer. What do you check, in what order?
+3. How would you evaluate retrieval separately from generation? Which metrics, and what do you need to compute them?
+4. How do you choose how many passages to retrieve?
+5. Where do query rewriting, hybrid search and reranking each sit in the pipeline, and what does each cost?
+6. A policy changed last week and the assistant is still quoting the old one. What went wrong, and how do you prevent it?
+7. How do you stop a user from retrieving documents they are not allowed to see?
+8. When would you put the whole document in the prompt and skip retrieval?
+
+## Exercises
+
+1. Add five questions of your own to `TEST_SET` and rerun. Which ones miss?
+2. Rewrite the warranty passage so the peeling-sole question finds it with plain embedding search, without lowering the other scores.
+3. Change the chunking to whole files and rerun. What happens to the metrics and the token count?
+4. Add an `effective_to` date to the archived policy and filter on dates in place of `status`.
+5. Write an automated faithfulness check with a second model call, and compare it with `answer_review.json`.
+
+## Related lessons
+
+[Chunking](../chunking/) · [Embeddings](../embeddings/) · [Vector databases](../vector-databases/) · [Hybrid search and reranking](../hybrid-search-reranking/) · [Grounded generation](../grounded-generation/) · [RAG vs fine-tuning](../rag-vs-fine-tuning/)
+
+## Legacy
+
+`legacy/` holds the first version of this lesson: the plant-shop care binder and its code and tests.

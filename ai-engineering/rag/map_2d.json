@@ -1,0 +1,376 @@
+{
+ "note": "first two principal components of the 384-number embeddings, scaled to 0..1",
+ "passages": [
+  {
+   "id": "care.md#1",
+   "source": "care.md",
+   "xy": [
+    0.025,
+    0.832
+   ]
+  },
+  {
+   "id": "care.md#2",
+   "source": "care.md",
+   "xy": [
+    0.062,
+    0.841
+   ]
+  },
+  {
+   "id": "care.md#3",
+   "source": "care.md",
+   "xy": [
+    0.053,
+    0.805
+   ]
+  },
+  {
+   "id": "care.md#4",
+   "source": "care.md",
+   "xy": [
+    0.0,
+    0.767
+   ]
+  },
+  {
+   "id": "care.md#5",
+   "source": "care.md",
+   "xy": [
+    0.173,
+    0.874
+   ]
+  },
+  {
+   "id": "exchanges.md#1",
+   "source": "exchanges.md",
+   "xy": [
+    0.736,
+    0.716
+   ]
+  },
+  {
+   "id": "exchanges.md#2",
+   "source": "exchanges.md",
+   "xy": [
+    0.854,
+    0.436
+   ]
+  },
+  {
+   "id": "exchanges.md#3",
+   "source": "exchanges.md",
+   "xy": [
+    0.801,
+    0.682
+   ]
+  },
+  {
+   "id": "exchanges.md#4",
+   "source": "exchanges.md",
+   "xy": [
+    0.749,
+    0.518
+   ]
+  },
+  {
+   "id": "orders.md#1",
+   "source": "orders.md",
+   "xy": [
+    0.872,
+    0.664
+   ]
+  },
+  {
+   "id": "orders.md#2",
+   "source": "orders.md",
+   "xy": [
+    0.736,
+    0.377
+   ]
+  },
+  {
+   "id": "orders.md#3",
+   "source": "orders.md",
+   "xy": [
+    0.616,
+    0.444
+   ]
+  },
+  {
+   "id": "orders.md#4",
+   "source": "orders.md",
+   "xy": [
+    0.623,
+    0.402
+   ]
+  },
+  {
+   "id": "orders.md#5",
+   "source": "orders.md",
+   "xy": [
+    0.646,
+    0.376
+   ]
+  },
+  {
+   "id": "returns.md#1",
+   "source": "returns.md",
+   "xy": [
+    0.53,
+    0.853
+   ]
+  },
+  {
+   "id": "returns.md#2",
+   "source": "returns.md",
+   "xy": [
+    0.866,
+    0.701
+   ]
+  },
+  {
+   "id": "returns.md#3",
+   "source": "returns.md",
+   "xy": [
+    0.212,
+    0.904
+   ]
+  },
+  {
+   "id": "returns.md#4",
+   "source": "returns.md",
+   "xy": [
+    0.601,
+    0.551
+   ]
+  },
+  {
+   "id": "returns.md#5",
+   "source": "returns.md",
+   "xy": [
+    0.831,
+    0.813
+   ]
+  },
+  {
+   "id": "returns.md#6",
+   "source": "returns.md",
+   "xy": [
+    0.62,
+    0.889
+   ]
+  },
+  {
+   "id": "rewards.md#1",
+   "source": "rewards.md",
+   "xy": [
+    0.397,
+    0.019
+   ]
+  },
+  {
+   "id": "rewards.md#2",
+   "source": "rewards.md",
+   "xy": [
+    0.595,
+    0.0
+   ]
+  },
+  {
+   "id": "rewards.md#3",
+   "source": "rewards.md",
+   "xy": [
+    0.541,
+    0.102
+   ]
+  },
+  {
+   "id": "rewards.md#4",
+   "source": "rewards.md",
+   "xy": [
+    0.619,
+    0.185
+   ]
+  },
+  {
+   "id": "rewards.md#5",
+   "source": "rewards.md",
+   "xy": [
+    0.571,
+    0.071
+   ]
+  },
+  {
+   "id": "shipping.md#1",
+   "source": "shipping.md",
+   "xy": [
+    0.996,
+    0.861
+   ]
+  },
+  {
+   "id": "shipping.md#2",
+   "source": "shipping.md",
+   "xy": [
+    1.0,
+    0.889
+   ]
+  },
+  {
+   "id": "shipping.md#3",
+   "source": "shipping.md",
+   "xy": [
+    0.9,
+    0.845
+   ]
+  },
+  {
+   "id": "shipping.md#4",
+   "source": "shipping.md",
+   "xy": [
+    0.861,
+    0.92
+   ]
+  },
+  {
+   "id": "shipping.md#5",
+   "source": "shipping.md",
+   "xy": [
+    0.928,
+    0.976
+   ]
+  },
+  {
+   "id": "shop.md#1",
+   "source": "shop.md",
+   "xy": [
+    0.554,
+    0.633
+   ]
+  },
+  {
+   "id": "shop.md#2",
+   "source": "shop.md",
+   "xy": [
+    0.585,
+    0.717
+   ]
+  },
+  {
+   "id": "shop.md#3",
+   "source": "shop.md",
+   "xy": [
+    0.839,
+    0.778
+   ]
+  },
+  {
+   "id": "shop.md#4",
+   "source": "shop.md",
+   "xy": [
+    0.506,
+    0.639
+   ]
+  },
+  {
+   "id": "shop.md#5",
+   "source": "shop.md",
+   "xy": [
+    0.613,
+    0.58
+   ]
+  },
+  {
+   "id": "sizing.md#1",
+   "source": "sizing.md",
+   "xy": [
+    0.32,
+    0.528
+   ]
+  },
+  {
+   "id": "sizing.md#2",
+   "source": "sizing.md",
+   "xy": [
+    0.239,
+    0.541
+   ]
+  },
+  {
+   "id": "sizing.md#3",
+   "source": "sizing.md",
+   "xy": [
+    0.125,
+    0.566
+   ]
+  },
+  {
+   "id": "sizing.md#4",
+   "source": "sizing.md",
+   "xy": [
+    0.161,
+    0.577
+   ]
+  },
+  {
+   "id": "sizing.md#5",
+   "source": "sizing.md",
+   "xy": [
+    0.189,
+    0.559
+   ]
+  },
+  {
+   "id": "warranty.md#1",
+   "source": "warranty.md",
+   "xy": [
+    0.234,
+    0.826
+   ]
+  },
+  {
+   "id": "warranty.md#2",
+   "source": "warranty.md",
+   "xy": [
+    0.3,
+    0.872
+   ]
+  },
+  {
+   "id": "warranty.md#3",
+   "source": "warranty.md",
+   "xy": [
+    0.646,
+    1.0
+   ]
+  },
+  {
+   "id": "warranty.md#4",
+   "source": "warranty.md",
+   "xy": [
+    0.483,
+    0.794
+   ]
+  }
+ ],
+ "questions": {
+  "main": [
+   0.54,
+   0.875
+  ],
+  "toronto": [
+   0.779,
+   0.688
+  ],
+  "miss": [
+   0.21,
+   0.778
+  ],
+  "none": [
+   0.583,
+   0.521
+  ]
+ },
+ "variance_explained": 0.231
+}

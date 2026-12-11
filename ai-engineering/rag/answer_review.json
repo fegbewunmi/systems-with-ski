@@ -1,0 +1,163 @@
+{
+ "reviewed_by": "read by hand, 2026-12-11",
+ "single_passage_questions": {
+  "n": 20,
+  "correct_and_complete": 18,
+  "correct_but_incomplete": 1,
+  "abstained": 1,
+  "invented": 0,
+  "faithful": 20
+ },
+ "two_passage_questions": {
+  "n": 4,
+  "complete": 2,
+  "half_answered": 2,
+  "faithful": 4
+ },
+ "answers": [
+  {
+   "question": "How long do I have to send shoes back?",
+   "verdict": "correct",
+   "faithful": true,
+   "note": ""
+  },
+  {
+   "question": "Who pays for postage when I send a pair back?",
+   "verdict": "correct",
+   "faithful": true,
+   "note": ""
+  },
+  {
+   "question": "When will I get my money back?",
+   "verdict": "correct",
+   "faithful": true,
+   "note": ""
+  },
+  {
+   "question": "The box arrived crushed and one shoe is scuffed. What now?",
+   "verdict": "correct",
+   "faithful": true,
+   "note": ""
+  },
+  {
+   "question": "I need a bigger size. How do I swap?",
+   "verdict": "correct",
+   "faithful": true,
+   "note": ""
+  },
+  {
+   "question": "Is it free to change size?",
+   "verdict": "correct",
+   "faithful": true,
+   "note": ""
+  },
+  {
+   "question": "How fast is your quickest delivery?",
+   "verdict": "correct",
+   "faithful": true,
+   "note": ""
+  },
+  {
+   "question": "Do you deliver to Toronto?",
+   "verdict": "correct",
+   "faithful": true,
+   "note": ""
+  },
+  {
+   "question": "It says delivered but nothing is here.",
+   "verdict": "correct",
+   "faithful": true,
+   "note": ""
+  },
+  {
+   "question": "Should I size up for high tops?",
+   "verdict": "correct",
+   "faithful": true,
+   "note": ""
+  },
+  {
+   "question": "Do you sell half sizes?",
+   "verdict": "correct",
+   "faithful": true,
+   "note": ""
+  },
+  {
+   "question": "Can I throw them in the washer?",
+   "verdict": "correct",
+   "faithful": true,
+   "note": ""
+  },
+  {
+   "question": "The sole is peeling off after three months.",
+   "verdict": "abstained",
+   "faithful": true,
+   "note": "abstained: the warranty passage was not in the top three"
+  },
+  {
+   "question": "My dog chewed the heel. Is that covered?",
+   "verdict": "correct",
+   "faithful": true,
+   "note": ""
+  },
+  {
+   "question": "How many points do I need for money off?",
+   "verdict": "correct",
+   "faithful": true,
+   "note": ""
+  },
+  {
+   "question": "Are you open on Sundays?",
+   "verdict": "correct",
+   "faithful": true,
+   "note": ""
+  },
+  {
+   "question": "Can I pay when the parcel arrives?",
+   "verdict": "correct",
+   "faithful": true,
+   "note": ""
+  },
+  {
+   "question": "Can I cancel after ordering?",
+   "verdict": "correct",
+   "faithful": true,
+   "note": ""
+  },
+  {
+   "question": "Do students get money off?",
+   "verdict": "correct",
+   "faithful": true,
+   "note": ""
+  },
+  {
+   "question": "I've only tried them on in my living room and they pinch. Can I send them back?",
+   "verdict": "incomplete",
+   "faithful": true,
+   "note": "correct but incomplete: gives the indoor rule, says the passages do not give the return window"
+  },
+  {
+   "question": "I'm in Canada. How long does delivery take, and who pays if I send them back?",
+   "verdict": "incomplete",
+   "faithful": true,
+   "note": "half answered: delivery time given, says it does not know who pays for returns"
+  },
+  {
+   "question": "They pinch after I tried them on indoors. Can I return them, and how long do I have?",
+   "verdict": "correct",
+   "faithful": true,
+   "note": ""
+  },
+  {
+   "question": "The sole came unglued after I machine washed them. Is that covered?",
+   "verdict": "correct",
+   "faithful": true,
+   "note": ""
+  },
+  {
+   "question": "Can I use a discount code on a final sale pair and return it if it doesn't fit?",
+   "verdict": "incomplete",
+   "faithful": true,
+   "note": "half answered: discount part correct, says it cannot confirm the return part. It describes the one returns passage it was given as the returns policy"
+  }
+ ]
+}
