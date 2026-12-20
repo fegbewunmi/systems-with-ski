@@ -2,7 +2,7 @@
 
 The runnable side of four [Systems with Ski](https://www.youtube.com/@SystemsWithSki) videos. The videos explain the ideas and stand on their own. This is for when you want to see the same things happen on your own machine.
 
-Lesson notes, with questions and exercises: [Docker](docker/README.md). Measured results from one laptop: [RESULTS.md](RESULTS.md).
+Lesson notes, with questions and exercises: [Docker](docker/README.md), [Kubernetes](kubernetes/README.md). Measured results from one laptop: [RESULTS.md](RESULTS.md).
 
 Four lessons, four run scripts. Each lesson is independent of the other three: it creates what it needs, keeps its own results, and can be run again by itself.
 

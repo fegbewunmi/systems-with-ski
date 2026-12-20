@@ -48,6 +48,7 @@ The topics stand on their own. Start with whichever one you need.
 | Topic | What it covers | Code | Needs |
 | --- | --- | --- | --- |
 | Docker | Images and containers, containers vs virtual machines, Dockerfiles, layers and build caching, multi-stage builds, ports, volumes, bind mounts, networks, Compose with PostgreSQL, registries, tags and digests, and three safety habits | [`infrastructure/docker/`](infrastructure/docker/) | Docker Desktop |
+| Kubernetes | Desired state and reconciliation, clusters, nodes, Pods, Deployments and ReplicaSets, the control plane, Services, the three probes, scaling, rolling updates and rollback, ConfigMaps and Secrets, and what happens when a pod or a whole node fails | [`infrastructure/kubernetes/`](infrastructure/kubernetes/) | Docker Desktop, kind, kubectl |
 
 The AI examples run without an API key. Each also has a short script for trying a real model with your own key.
 
