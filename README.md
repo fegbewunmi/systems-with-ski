@@ -43,6 +43,12 @@ The topics stand on their own. Start with whichever one you need.
 | Grounded generation | Structured claims with sources and quotes, and three checks: citation validity, quote verification, claim support | [`ai-engineering/grounded-generation/`](ai-engineering/grounded-generation/) | Python 3, Anthropic API key |
 | RAG vs fine-tuning | Prompting, RAG, a LoRA fine-tune and both together, compared on held-out questions with one small model | [`ai-engineering/rag-vs-fine-tuning/`](ai-engineering/rag-vs-fine-tuning/) | Python 3, transformers, peft |
 
+## Infrastructure
+
+| Topic | What it covers | Code | Needs |
+| --- | --- | --- | --- |
+| Docker | Images and containers, containers vs virtual machines, Dockerfiles, layers and build caching, multi-stage builds, ports, volumes, bind mounts, networks, Compose with PostgreSQL, registries, tags and digests, and three safety habits | [`infrastructure/docker/`](infrastructure/docker/) | Docker Desktop |
+
 The AI examples run without an API key. Each also has a short script for trying a real model with your own key.
 
 ## Quick start

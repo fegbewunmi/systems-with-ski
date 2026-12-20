@@ -1,0 +1,2 @@
+# The official Temporal SDK for Python, pinned.
+temporalio==1.38.0

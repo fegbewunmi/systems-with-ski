@@ -1,0 +1,22 @@
+# Settings and a credential, kept outside the image so the same image can run anywhere.
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: festival
+---
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: burgers-config
+  namespace: festival
+data:
+  GREETING: "Welcome to Amara's Burgers"
+---
+apiVersion: v1
+kind: Secret
+metadata:
+  name: burgers-secret
+  namespace: festival
+type: Opaque
+stringData:
+  PAYMENT_KEY: demo-only-not-a-real-key        # made up. A real one never goes in a file in a repository.

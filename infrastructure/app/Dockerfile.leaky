@@ -1,0 +1,5 @@
+# What NOT to do. A secret written into an image stays in its history, even if a later step removes it.
+FROM python:3.12-slim
+ENV PAYMENT_KEY=demo-only-not-a-real-key
+COPY server.py /app/server.py
+CMD ["python", "/app/server.py"]

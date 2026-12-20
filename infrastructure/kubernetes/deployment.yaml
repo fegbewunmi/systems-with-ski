@@ -1,0 +1,83 @@
+# The standing order: three copies of version 1.0.0, and how to replace them when the version changes.
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: burgers
+  namespace: festival
+  labels:
+    app: burgers
+spec:
+  replicas: 3
+  selector:
+    matchLabels:
+      app: burgers                 # "the pods that are mine are the ones with this label"
+  strategy:
+    type: RollingUpdate
+    rollingUpdate:
+      maxSurge: 1                  # at most one extra pod during an update
+      maxUnavailable: 0            # and never fewer than three ready
+  template:
+    metadata:
+      labels:
+        app: burgers
+    spec:
+      terminationGracePeriodSeconds: 15
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 10001
+      # Kubernetes normally waits 300 seconds before moving pods off a node that stopped answering.
+      # These two settings shorten that to 30 seconds so the node experiment fits in a demo. The video says so.
+      tolerations:
+        - key: node.kubernetes.io/unreachable
+          operator: Exists
+          effect: NoExecute
+          tolerationSeconds: 30
+        - key: node.kubernetes.io/not-ready
+          operator: Exists
+          effect: NoExecute
+          tolerationSeconds: 30
+      topologySpreadConstraints:
+        - maxSkew: 1
+          topologyKey: kubernetes.io/hostname
+          whenUnsatisfiable: ScheduleAnyway
+          labelSelector:
+            matchLabels:
+              app: burgers
+      containers:
+        - name: burgers
+          image: sws-burger:1.0.0
+          imagePullPolicy: IfNotPresent
+          ports:
+            - containerPort: 8000
+          env:
+            - name: STARTUP_SECONDS
+              value: "3"                       # the grill takes three seconds to heat
+            - name: GREETING
+              valueFrom:
+                configMapKeyRef:
+                  name: burgers-config
+                  key: GREETING
+            - name: PAYMENT_KEY
+              valueFrom:
+                secretKeyRef:
+                  name: burgers-secret
+                  key: PAYMENT_KEY
+          startupProbe:                        # has it finished starting? The other two checks wait for this one.
+            httpGet: {path: /startupz, port: 8000}
+            periodSeconds: 1
+            failureThreshold: 30
+          readinessProbe:                      # should customers be sent here? No: taken off the service. Not restarted.
+            httpGet: {path: /readyz, port: 8000}
+            periodSeconds: 2
+            failureThreshold: 1
+          livenessProbe:                       # is it working at all? No: this container is restarted, in the same pod.
+            httpGet: {path: /healthz, port: 8000}
+            periodSeconds: 3
+            failureThreshold: 2
+          resources:
+            requests: {cpu: 50m, memory: 64Mi}     # what the scheduler reserves when it picks a node
+            limits: {cpu: 250m, memory: 128Mi}     # the most it may use; over the memory limit, it is killed
+          lifecycle:
+            preStop:                           # on the way out: wait a moment so the service stops sending customers first
+              exec:
+                command: ["python", "-c", "import time; time.sleep(3)"]

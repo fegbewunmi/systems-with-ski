@@ -1,0 +1,2 @@
+# Pinned, so the image is the same whenever it is built.
+psycopg[binary]==3.3.9

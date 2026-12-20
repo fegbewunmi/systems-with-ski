@@ -1,0 +1,6 @@
+apiVersion: v2
+name: deskhand
+description: Deskhand, a made-up enterprise agent product, packaged for installation in a customer's cluster.
+type: application
+version: 0.1.0
+appVersion: "1.0.0"

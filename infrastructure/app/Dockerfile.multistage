@@ -1,0 +1,17 @@
+# A multi-stage build. The first stage has the tools needed to BUILD. The second has only what is needed to RUN.
+# Nothing from the first stage reaches the final image except what is copied across on purpose.
+
+# ---- stage 1: build. The full image, with compilers, in case a dependency has to be compiled.
+FROM python:3.12 AS build
+COPY requirements.txt .
+RUN pip install --no-cache-dir --prefix=/install -r requirements.txt
+
+# ---- stage 2: run. The slim image, plus the installed packages copied from stage 1.
+FROM python:3.12-slim
+WORKDIR /app
+COPY --from=build /install /usr/local
+COPY server.py loadgen.py ./
+ENV PYTHONUNBUFFERED=1 DATA_DIR=/data
+RUN useradd --uid 10001 --no-create-home burger && mkdir /data && chown 10001 /data
+USER 10001
+CMD ["python", "server.py"]

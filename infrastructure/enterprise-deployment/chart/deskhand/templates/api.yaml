@@ -1,0 +1,80 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: deskhand-api
+  labels:
+    app.kubernetes.io/name: deskhand
+    app.kubernetes.io/component: api
+spec:
+  replicas: {{ .Values.api.replicas }}
+  # Rolling update: start one new pod, wait until it is ready, then remove one old pod. Never drop below full strength.
+  strategy:
+    type: RollingUpdate
+    rollingUpdate:
+      maxSurge: 1
+      maxUnavailable: 0
+  selector:
+    matchLabels:
+      app.kubernetes.io/name: deskhand
+      app.kubernetes.io/component: api
+  template:
+    metadata:
+      labels:
+        app.kubernetes.io/name: deskhand
+        app.kubernetes.io/component: api
+      annotations:
+        # Changing a setting changes this value, which makes Kubernetes roll the pods so they pick it up.
+        deskhand/config: {{ printf "%s|%s" .Values.customer.apiUrl .Values.model.url | quote }}
+    spec:
+      serviceAccountName: deskhand
+      containers:
+        - name: api
+          image: "{{ .Values.image.repository }}:{{ .Values.image.tag }}"
+          imagePullPolicy: IfNotPresent
+          command: ["uvicorn", "deskhand.api:app", "--host", "0.0.0.0", "--port", "8000"]
+          envFrom:
+            - configMapRef:
+                name: deskhand-config
+            - secretRef:
+                name: deskhand-secrets
+          env:
+            - name: POD_NAME
+              valueFrom:
+                fieldRef:
+                  fieldPath: metadata.name
+          ports:
+            - containerPort: 8000
+          readinessProbe:
+            httpGet:
+              path: /readyz
+              port: 8000
+            periodSeconds: 3
+            failureThreshold: 2
+          livenessProbe:
+            httpGet:
+              path: /healthz
+              port: 8000
+            initialDelaySeconds: 10
+            periodSeconds: 10
+          resources:
+            requests:
+              cpu: 50m
+              memory: 96Mi
+            limits:
+              memory: 256Mi
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: deskhand-api
+  labels:
+    app.kubernetes.io/name: deskhand
+spec:
+  type: NodePort
+  selector:
+    app.kubernetes.io/name: deskhand
+    app.kubernetes.io/component: api
+  ports:
+    - port: 80
+      targetPort: 8000
+      nodePort: {{ .Values.api.nodePort }}

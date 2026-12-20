@@ -1,0 +1,34 @@
+# Plain settings go in a ConfigMap. Anything secret goes in a Secret. Pods read both as environment variables.
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: deskhand-config
+  labels:
+    app.kubernetes.io/name: deskhand
+data:
+  TEMPORAL_ADDRESS: deskhand-temporal:7233
+  TASK_QUEUE: deskhand
+  CUSTOMER_API_URL: {{ .Values.customer.apiUrl | quote }}
+  MODEL_URL: {{ .Values.model.url | quote }}
+  WORKER_MAX_ACTIVITIES: {{ .Values.worker.maxActivities | quote }}
+---
+apiVersion: v1
+kind: Secret
+metadata:
+  name: deskhand-secrets
+  labels:
+    app.kubernetes.io/name: deskhand
+type: Opaque
+stringData:
+  CUSTOMER_API_TOKEN: {{ .Values.customer.apiToken | quote }}
+  POSTGRES_PASSWORD: {{ .Values.postgres.password | quote }}
+  DATABASE_URL: "postgresql://postgres:{{ .Values.postgres.password }}@deskhand-postgres:5432/deskhand"
+---
+# The identity the product's pods run as. It is given no access to the Kubernetes API at all.
+apiVersion: v1
+kind: ServiceAccount
+metadata:
+  name: deskhand
+  labels:
+    app.kubernetes.io/name: deskhand
+automountServiceAccountToken: false

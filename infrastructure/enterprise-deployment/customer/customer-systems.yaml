@@ -1,0 +1,108 @@
+# The customer's world. All of this exists before the vendor's product is installed, and none of it
+# is part of the product. It is applied with kubectl, not with the product's Helm chart.
+#
+#   customer-systems   the customer's internal HR and ticket APIs (simulated)
+#   outside-world      a model hosted somewhere outside the customer's environment (simulated)
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: customer-systems
+---
+apiVersion: v1
+kind: Secret
+metadata:
+  name: service-token
+  namespace: customer-systems
+type: Opaque
+stringData:
+  # A demo value. In a real company this token is issued by their identity system and rotated.
+  CUSTOMER_API_TOKEN: demo-service-token-not-a-real-secret
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: customer-sim
+  namespace: customer-systems
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: customer-sim
+  template:
+    metadata:
+      labels:
+        app: customer-sim
+    spec:
+      containers:
+        - name: customer-sim
+          image: deskhand:1.0.0
+          imagePullPolicy: IfNotPresent
+          command: ["uvicorn", "deskhand.customer_sim:app", "--host", "0.0.0.0", "--port", "8000"]
+          envFrom:
+            - secretRef:
+                name: service-token
+          ports:
+            - containerPort: 8000
+          readinessProbe:
+            httpGet:
+              path: /healthz
+              port: 8000
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: customer-sim
+  namespace: customer-systems
+spec:
+  selector:
+    app: customer-sim
+  ports:
+    - port: 8000
+      targetPort: 8000
+---
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: outside-world
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: hosted-model
+  namespace: outside-world
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: hosted-model
+  template:
+    metadata:
+      labels:
+        app: hosted-model
+    spec:
+      containers:
+        - name: hosted-model
+          image: deskhand:1.0.0
+          imagePullPolicy: IfNotPresent
+          command: ["uvicorn", "deskhand.model_sim:app", "--host", "0.0.0.0", "--port", "8000"]
+          env:
+            - name: LOCATION
+              value: outside
+          ports:
+            - containerPort: 8000
+          readinessProbe:
+            httpGet:
+              path: /healthz
+              port: 8000
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: hosted-model
+  namespace: outside-world
+spec:
+  selector:
+    app: hosted-model
+  ports:
+    - port: 8000
+      targetPort: 8000

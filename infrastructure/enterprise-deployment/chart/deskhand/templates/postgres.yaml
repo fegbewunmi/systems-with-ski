@@ -1,0 +1,77 @@
+# The product's own database. A single PostgreSQL pod with a persistent volume: fine for a demo.
+# Many customers will point the product at a database they already run and back up.
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: deskhand-postgres-data
+  labels:
+    app.kubernetes.io/name: deskhand
+spec:
+  accessModes: ["ReadWriteOnce"]
+  resources:
+    requests:
+      storage: {{ .Values.postgres.storage }}
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: deskhand-postgres
+  labels:
+    app.kubernetes.io/name: deskhand
+    app.kubernetes.io/component: postgres
+spec:
+  replicas: 1
+  strategy:
+    type: Recreate
+  selector:
+    matchLabels:
+      app.kubernetes.io/name: deskhand
+      app.kubernetes.io/component: postgres
+  template:
+    metadata:
+      labels:
+        app.kubernetes.io/name: deskhand
+        app.kubernetes.io/component: postgres
+    spec:
+      serviceAccountName: deskhand
+      containers:
+        - name: postgres
+          image: {{ .Values.postgres.image | quote }}
+          imagePullPolicy: IfNotPresent
+          env:
+            - name: POSTGRES_DB
+              value: deskhand
+            - name: PGDATA
+              value: /var/lib/postgresql/data/pgdata
+            - name: POSTGRES_PASSWORD
+              valueFrom:
+                secretKeyRef:
+                  name: deskhand-secrets
+                  key: POSTGRES_PASSWORD
+          ports:
+            - containerPort: 5432
+          readinessProbe:
+            exec:
+              command: ["pg_isready", "-U", "postgres", "-d", "deskhand"]
+            periodSeconds: 3
+          volumeMounts:
+            - name: data
+              mountPath: /var/lib/postgresql/data
+      volumes:
+        - name: data
+          persistentVolumeClaim:
+            claimName: deskhand-postgres-data
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: deskhand-postgres
+  labels:
+    app.kubernetes.io/name: deskhand
+spec:
+  selector:
+    app.kubernetes.io/name: deskhand
+    app.kubernetes.io/component: postgres
+  ports:
+    - port: 5432
+      targetPort: 5432

@@ -1,0 +1,36 @@
+# Everything a customer may need to change lives in this file. The templates never change per customer.
+
+image:
+  repository: deskhand
+  tag: "1.0.0"
+
+api:
+  replicas: 2
+  nodePort: 30080
+
+worker:
+  replicas: 1
+  maxActivities: 2          # how many activities one worker pod runs at the same time
+
+# Where the customer's own systems are, and which Secret holds the token for them.
+customer:
+  apiUrl: http://customer-sim.customer-systems.svc.cluster.local:8000
+  apiToken: demo-service-token-not-a-real-secret   # demo only; see README "Not production"
+
+# Which model endpoint the agent calls. The default is a model inside the customer's environment.
+model:
+  url: http://deskhand-model:8000
+
+temporal:
+  image: temporalio/temporal:1.10.2   # the Temporal CLI image, running its development server. Pinned; on 2026-12-08 this tag was sha256:ab03d4a30532dab7c630599232e4c85b860e8bc874e0d3cb839855d7c373ac00. Each run records the digest it actually pulled.
+  uiNodePort: 30233
+  storage: 1Gi
+
+postgres:
+  image: postgres:16-alpine
+  password: demo-password-not-a-real-secret        # demo only
+  storage: 1Gi
+
+# Off at install. The network demo turns it on.
+networkPolicy:
+  enabled: false

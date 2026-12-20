@@ -1,0 +1,45 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: deskhand-worker
+  labels:
+    app.kubernetes.io/name: deskhand
+    app.kubernetes.io/component: worker
+spec:
+  replicas: {{ .Values.worker.replicas }}
+  selector:
+    matchLabels:
+      app.kubernetes.io/name: deskhand
+      app.kubernetes.io/component: worker
+  template:
+    metadata:
+      labels:
+        app.kubernetes.io/name: deskhand
+        app.kubernetes.io/component: worker
+      annotations:
+        deskhand/config: {{ printf "%s|%s" .Values.customer.apiUrl .Values.model.url | quote }}
+    spec:
+      serviceAccountName: deskhand
+      # On shutdown Kubernetes sends SIGTERM and waits this long. The worker uses the time to finish what it is doing.
+      terminationGracePeriodSeconds: 30
+      containers:
+        - name: worker
+          image: "{{ .Values.image.repository }}:{{ .Values.image.tag }}"
+          imagePullPolicy: IfNotPresent
+          command: ["python", "-m", "deskhand.worker"]
+          envFrom:
+            - configMapRef:
+                name: deskhand-config
+            - secretRef:
+                name: deskhand-secrets
+          env:
+            - name: POD_NAME
+              valueFrom:
+                fieldRef:
+                  fieldPath: metadata.name
+          resources:
+            requests:
+              cpu: 50m
+              memory: 96Mi
+            limits:
+              memory: 256Mi

@@ -1,0 +1,36 @@
+# The app and its database, started together with: docker compose up
+# Every part carries this project's label, and the port is published on this Mac only (127.0.0.1).
+services:
+  db:
+    image: postgres:16-alpine
+    labels: {sws.project: systems-with-ski}
+    environment:
+      POSTGRES_PASSWORD: demo-only-not-a-real-password      # made up, for this demo only
+    volumes:
+      - pgdata:/var/lib/postgresql/data                     # the database's files live in a volume, not in the container
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres"]
+      interval: 2s
+      timeout: 2s
+      retries: 20
+  web:
+    image: sws-burger:1.0.0
+    labels: {sws.project: systems-with-ski}
+    environment:
+      DATABASE_URL: postgresql://postgres:demo-only-not-a-real-password@db:5432/postgres    # "db" is the other service's name
+    ports:
+      - "127.0.0.1:18082:8000"
+    depends_on:
+      db:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:8000/readyz')"]
+      interval: 2s
+      timeout: 2s
+      retries: 20
+volumes:
+  pgdata:
+    labels: {sws.project: systems-with-ski}
+networks:
+  default:
+    labels: {sws.project: systems-with-ski}

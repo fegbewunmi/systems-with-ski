@@ -1,0 +1,16 @@
+# A one-node Kubernetes cluster that runs inside Docker on your Mac.
+# The two port mappings let you reach the product's API and the Temporal web UI from your browser.
+kind: Cluster
+apiVersion: kind.x-k8s.io/v1alpha4
+name: deskhand
+nodes:
+  - role: control-plane
+    extraPortMappings:
+      - containerPort: 30080   # Deskhand API (NodePort)
+        hostPort: 18080
+        listenAddress: "127.0.0.1"   # this Mac only
+        protocol: TCP
+      - containerPort: 30233   # Temporal web UI (NodePort)
+        hostPort: 18233
+        listenAddress: "127.0.0.1"
+        protocol: TCP

@@ -1,0 +1,12 @@
+# The one sign at the entrance: a steady name and address in front of whichever pods are ready.
+apiVersion: v1
+kind: Service
+metadata:
+  name: burgers
+  namespace: festival
+spec:
+  selector:
+    app: burgers                  # send traffic to ready pods with this label
+  ports:
+    - port: 80                    # other pods call http://burgers/
+      targetPort: 8000            # which reaches port 8000 in the container

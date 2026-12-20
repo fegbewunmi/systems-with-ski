@@ -1,0 +1,10 @@
+# A four-node Kubernetes cluster that runs inside Docker on this Mac: one control plane and three workers.
+# Each "node" is a container, so this teaches how Kubernetes behaves. It is not three separate machines.
+kind: Cluster
+apiVersion: kind.x-k8s.io/v1alpha4
+name: sws-k8s
+nodes:
+  - role: control-plane
+  - role: worker
+  - role: worker
+  - role: worker
