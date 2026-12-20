@@ -49,6 +49,7 @@ The topics stand on their own. Start with whichever one you need.
 | --- | --- | --- | --- |
 | Docker | Images and containers, containers vs virtual machines, Dockerfiles, layers and build caching, multi-stage builds, ports, volumes, bind mounts, networks, Compose with PostgreSQL, registries, tags and digests, and three safety habits | [`infrastructure/docker/`](infrastructure/docker/) | Docker Desktop |
 | Kubernetes | Desired state and reconciliation, clusters, nodes, Pods, Deployments and ReplicaSets, the control plane, Services, the three probes, scaling, rolling updates and rollback, ConfigMaps and Secrets, and what happens when a pod or a whole node fails | [`infrastructure/kubernetes/`](infrastructure/kubernetes/) | Docker Desktop, kind, kubectl |
+| Temporal | Durable execution, workflows, activities, workers, task queues and the Temporal Service, replay and determinism, retry policies, the four activity timeouts and heartbeats, idempotent activities, compensation and sagas, timers, signals and queries | [`infrastructure/temporal/`](infrastructure/temporal/) | `temporal` CLI, Python 3.10+ |
 
 The AI examples run without an API key. Each also has a short script for trying a real model with your own key.
 
