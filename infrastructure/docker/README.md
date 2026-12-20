@@ -59,6 +59,8 @@ Numbers from one laptop are in [../RESULTS.md](../RESULTS.md).
 ## Things that are easy to get wrong
 
 - A container is not a small virtual machine. Containers on one machine share a kernel. On a Mac that kernel belongs to a small Linux VM that Docker Desktop runs.
+- "Nobody can reach a container without publishing a port" is only true from outside. Publishing (`-p`) opens a port on the host. Containers on the same Docker network can reach each other without it.
+- The video says the build stage of a multi-stage build is "thrown away". More exactly: nothing from it is in the final image unless you copy it across. Its layers can stay in your local build cache, which is what makes the next build fast.
 - Not every Dockerfile line makes a layer. `USER`, `CMD`, `ENV` and `EXPOSE` only change the image's settings.
 - `latest` is an ordinary tag. It points at whatever it was last attached to.
 - Name lookup between containers works on networks you create, not on Docker's default bridge network.
