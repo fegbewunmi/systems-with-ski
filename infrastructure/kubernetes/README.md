@@ -53,6 +53,7 @@ Numbers from one laptop, including six runs of k10, are in [../RESULTS.md](../RE
 - **Sending 30 requests to the Service** split 10, 11 and 9 across three pods. The split need not be even, and a client that keeps one connection open stays on one pod.
 - **maxSurge and maxUnavailable** both default to 25%, rounded up for surge and down for unavailable. With three replicas that comes to 1 and 0, which is also what the lesson sets explicitly.
 - **Node failure timing.** On the laptop: about 40 to 46 seconds to mark the node NotReady, and about 80 seconds until replacements were ready, with the wait (`tolerationSeconds`) cut from the default 300 to 30. Traffic recovered at about the moment the node was marked NotReady, half a minute before the replacements existed.
+- **How traffic recovers.** Kubernetes tracks which pods a Service may send traffic to in EndpointSlices. Once the failed pods are removed from that list, traffic can recover even before replacement pods are ready. That change has to reach every node, so it is not instant, and these runs did not record the EndpointSlices directly: the link is inferred from timing.
 - **Something I could not explain.** In four of six runs, one or two more requests timed out in the half minute after traffic had recovered. It is in the results file.
 - **The nodes here are containers on one machine.** This shows how Kubernetes reacts. It does not show how real hardware fails.
 
