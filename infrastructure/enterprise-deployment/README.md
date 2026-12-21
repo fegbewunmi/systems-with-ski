@@ -3,9 +3,9 @@
 A small but complete agent product, packaged the way a vendor ships software to an enterprise customer,
 and installed into a Kubernetes cluster that stands in for the customer's own environment.
 
-**Status: written and unit-tested, not yet run on a cluster.** The Python code, the workflow replay, the
-database code and the chart's YAML have been checked (21 tests, see "What has been checked"). The cluster
-demos below have not been run yet. The first real run is the one in this runbook.
+Video: Deploying Enterprise AI Agents: Kubernetes, Temporal and Customer Infrastructure, on [Systems with Ski](https://www.youtube.com/@SystemsWithSki). It builds on the Docker, Kubernetes and Temporal lessons in the folders next to this one.
+
+**Status: run on a real local cluster.** All ten demos passed on a Mac (kind, Kubernetes 1.37, Helm 4) on 18 December 2026. The numbers are in [../RESULTS.md](../RESULTS.md). The model and the customer's systems are simulated, so this tests how a deployment behaves, not how good a model is.
 
 Everything here is made up: the product ("Deskhand"), the customer ("Harbor Mutual"), the employees, the
 tickets and the tokens.
@@ -118,25 +118,68 @@ demo/                the runbook scripts
 tests/               21 tests that run without a cluster
 ```
 
-## What has been checked, and what has not
+## How the video maps to this
 
-Checked, in the workspace where this was written (`python3 -m unittest discover tests`):
+| In the video | Here |
+|---|---|
+| The customer's building | The kind cluster, standing in for the customer's environment |
+| The sealed crate | The `deskhand` image (`Dockerfile`) |
+| The binder and the form | `chart/deskhand/` and its `values.yaml` |
+| The front desk | The API Deployment, two replicas (`deskhand/api.py`) |
+| The cooks | The worker Deployment (`deskhand/worker.py`, `activities.py`) |
+| The keeper and the logbook | Temporal and the event history (`deskhand/workflows.py`) |
+| The dispatcher | Kubernetes |
+| The requests board | PostgreSQL (`deskhand/db.py`) |
+| The model hatch, and the tower outside | `deskhand/model_sim.py`, once in the product's namespace and once in `outside-world` |
+| HR and tickets | `deskhand/customer_sim.py` in `customer-systems` |
+| The list on the outer door | `chart/deskhand/templates/networkpolicy.yaml` |
 
-- The workflow loads in Temporal's sandbox and replays cleanly against hand-built event histories, using
-  the Temporal SDK's own replayer. A history that disagrees with the code is rejected as nondeterministic.
-- The crash-after-side-effect logic, without Temporal: do the work, die, run again. 2 tickets without an
-  idempotency key, 1 with it.
-- The API against a real PostgreSQL, with Temporal replaced by a fake.
-- The simulated customer systems and model.
-- The chart's templates are valid YAML and refer to each other correctly, using a small stand-in for
-  Helm's templating.
+## What the run showed, and how to read it
 
-Not checked until you run it:
+- **Install:** `helm install` took 25 s and gave six pods.
+- **Kill a worker mid-run:** one lookup and one ticket. The lookup was done by the old pod and the ticket by its replacement.
+- **Worker dies after the write:** two tickets without an idempotency key; two requests and one ticket with it. The ticket system has to enforce the key. Sending one is not enough.
+- **Scaling:** twelve 5-second jobs took 30.6 s on one worker and 10.8 s on three. One run on one laptop. The jobs were shared 4, 4 and 4 across the batch, with each pod running two at a time.
+- **Rolling update:** 120 calls to `/version` during the upgrade all returned, 16 from 1.0.0 and 104 from 1.1.0. Those are probes of one cheap endpoint, not 120 agent runs. One real request was in flight and completed. The workflow code is identical in 1.0.0 and 1.1.0, so this does not test a workflow change under a running workflow.
+- **Bad release:** Helm reported the upgrade as failed; the two old API pods kept serving (5 of 5 calls answered by 1.1.0) while all three workers had already moved to 1.2.0. Helm is not a transaction across the product's services.
+- **Rollback:** everything back on 1.1.0. It restores images and settings. It does not undo database changes or anything the bad version did outside the cluster.
+- **Network policy:** before it, the simulated outside model received 3 calls and counted 1,007 bytes of customer text and tool results. That number is the simulator's own counter, not a measurement of all traffic. With the policy on, a worker could reach the customer's systems and the inside model and not the outside one, a request pointed outside was still running at 30 s with nothing received outside, and it completed once the product was pointed back inside. This needs a network plugin that enforces NetworkPolicy, and it is one control, not a guarantee against every leak.
 
-- Anything involving a real Temporal server, Docker, kind or Helm. No image has been built and the chart
-  has not been through `helm lint`.
-- Whether your kind version enforces NetworkPolicy. Recent kind versions do through the default network
-  plugin; step 9 tells you if yours does not.
+## Limits in this design that the video names
+
+- **The submit path can orphan a request.** `POST /requests` writes a row and then starts the workflow. A crash between the two leaves a row that says running with no workflow behind it, and a client that never got its answer may submit again. Production needs an idempotent submit plus a job that finds and repairs orphans, or an outbox.
+- **Data at rest.** Workflow inputs and activity results are stored in Temporal's history. Logs and backups hold data too. A customer needs to decide who can read them, how they are encrypted and how long they are kept. Workflow IDs here are random request numbers, because IDs show up in many places and should carry nothing personal.
+- **Secrets in Helm values.** The demo's token and database password are fake values in `values.yaml`. Real ones should be references to secrets the customer already holds, because values can be kept in Helm's release records.
+- **A model inside the cluster is one control.** It does not by itself make the product secure. Outbound network rules and telemetry still need deciding.
+
+## Check yourself
+
+1. Name the four deployment models. Why is it wrong to read them as a ladder from unsafe to safe?
+2. What two things does the vendor ship, and what does the customer supply?
+3. Why does the API answer 202 with an ID instead of waiting for the result?
+4. A worker pod is deleted while a request waits. What does Kubernetes do, what does Temporal do, and what does the customer's system see?
+5. Why were there two tickets for one request, and whose job is it to prevent that?
+6. During the bad release, which parts were on which version, and why?
+7. What does `helm rollback` restore, and what does it leave alone?
+8. The product runs entirely inside the customer's cluster. How can customer text still leave it?
+9. Where does customer data rest in this system?
+
+## Interview questions
+
+- Design the delivery of an agent product into a customer's own Kubernetes cluster. What do you ship, and what do you need from them?
+- Your API writes a database row and then starts a workflow. What can go wrong, and how would you fix it?
+- A customer asks whether their data ever leaves their environment. What do you need to know before you answer?
+- An upgrade failed halfway and you rolled back. What might still be wrong?
+- Which parts of this system are Kubernetes' job, which are Temporal's, and which are yours?
+- How would you support this product when you cannot see its logs or traces?
+
+## Exercises
+
+1. Run `ONLY=e09 FORCE=1 bash demo/run-enterprise.sh` and read the network policy template. Add a rule and predict what becomes reachable.
+2. Make the submit path idempotent: accept a client-supplied key and return the same request ID for a repeat.
+3. Write the repair job: find rows that say running with no workflow, and start or fail them.
+4. Add a readiness check to the worker so a broken worker release also stops rolling.
+5. Move the token out of `values.yaml` and into a Secret created outside the chart, and change the chart to reference it by name.
 
 ## Not production
 
