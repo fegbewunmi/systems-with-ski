@@ -52,6 +52,8 @@ Numbers from one laptop are in [../RESULTS.md](../RESULTS.md).
 - **Versioning.** The video says changing a workflow with executions in flight takes care and stops there. The tools are patching and worker versioning.
 - **Queries need a worker.** The answer comes from replaying the workflow code, so with no worker running, a query waits or fails.
 - **A timer frees the worker, not everything.** The Temporal Service still stores and fires it.
+- **Scheduled, started, completed.** When an activity is handed to a worker, the history at first shows only that it was scheduled. The started event is normally written together with the completion (or the final failure), so a worker that dies mid-activity leaves a history that says "scheduled" and nothing after it. That is what crash two looks like.
+- **Schedule-to-close** counts the total elapsed time for an activity: waiting in the queue, every attempt, and the backoff waits between retries.
 - **Exactly once.** Temporal does not promise an activity runs exactly once. It promises at least once (with retries on), and records one completion. Making the effect happen once is the activity's job.
 - **Production setup.** The development server is one process with an in-memory or file store. A real deployment has several services and a database, or you use Temporal Cloud.
 
