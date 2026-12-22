@@ -123,8 +123,10 @@ tests/               21 tests that run without a cluster
 | In the video | Here |
 |---|---|
 | The customer's building | The kind cluster, standing in for the customer's environment |
-| The sealed crate | The `deskhand` image (`Dockerfile`) |
-| The binder and the form | `chart/deskhand/` and its `values.yaml` |
+| Ruth and Dev | The customer's IT lead, who sets the conditions, and the employee whose request is followed. Both are invented |
+| The green line on the map | The same cluster boundary, drawn as a diagram |
+| The crate that goes through the hatch | The `deskhand` image (`Dockerfile`) |
+| The chart with blanks, and the values | `chart/deskhand/` and its `values.yaml` |
 | The front desk | The API Deployment, two replicas (`deskhand/api.py`) |
 | The cooks | The worker Deployment (`deskhand/worker.py`, `activities.py`) |
 | The keeper and the logbook | Temporal and the event history (`deskhand/workflows.py`) |
@@ -180,6 +182,15 @@ tests/               21 tests that run without a cluster
 3. Write the repair job: find rows that say running with no workflow, and start or fail them.
 4. Add a readiness check to the worker so a broken worker release also stops rolling.
 5. Move the token out of `values.yaml` and into a Secret created outside the chart, and change the chart to reference it by name.
+
+## Reading for the parts the video only draws
+
+Four things in the video are labelled as an illustration or as "for production". None of them is implemented in this demo. These are the places to read about them.
+
+- **Transactional outbox** (not implemented in this demo). The video draws it as the fix for the orphaned request: the API saves the request and a "hand this over" note in one database transaction, and a separate small program reads the notes and starts the workflow, retrying with the same workflow ID. AWS Prescriptive Guidance has a clear write-up of the pattern and the dual-write problem behind it: https://docs.aws.amazon.com/prescriptive-guidance/latest/cloud-design-patterns/transactional-outbox.html
+- **Secrets** (not implemented in this demo beyond a plain Secret with fake values). A Secret keeps a credential out of the image and the code. Who can read it, and whether it is encrypted where it is stored, are still the customer's decisions. Kubernetes' own good-practice page: https://kubernetes.io/docs/concepts/security/secrets-good-practices
+- **NetworkPolicy scope** (implemented here for the product's pods and the destinations listed in the template, and tested only for those). A policy applies to the pods it selects, and it does nothing unless the cluster's network plugin enforces it. https://kubernetes.io/docs/concepts/services-networking/network-policies
+- **Temporal workflow versioning** (not implemented in this demo; 1.0.0 and 1.1.0 have the same workflow code). If a release changes workflow code in a way that does not match recorded history, replay can fail. Temporal's answers are Worker Versioning and patching: https://docs.temporal.io/production-deployment/worker-deployments/worker-versioning and https://docs.temporal.io/develop/python/workflows/versioning
 
 ## Not production
 
