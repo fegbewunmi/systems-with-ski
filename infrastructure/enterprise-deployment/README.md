@@ -192,6 +192,9 @@ Four things in the video are labelled as an illustration or as "for production".
 - **NetworkPolicy scope** (implemented here for the product's pods and the destinations listed in the template, and tested only for those). A policy applies to the pods it selects, and it does nothing unless the cluster's network plugin enforces it. https://kubernetes.io/docs/concepts/services-networking/network-policies
 - **Temporal workflow versioning** (not implemented in this demo; 1.0.0 and 1.1.0 have the same workflow code). If a release changes workflow code in a way that does not match recorded history, replay can fail. Temporal's answers are Worker Versioning and patching: https://docs.temporal.io/production-deployment/worker-deployments/worker-versioning and https://docs.temporal.io/develop/python/workflows/versioning
 
+- **What the shared request ID does and does not do.** In the video one request ID appears in the API log, the worker log and Temporal, and that is what lets you follow this one request across the services. It does not by itself connect metrics or traces. Metrics are normally totals across many requests, and a tracing system carries its own trace context between services. The demo has the shared ID in its logs and nothing more.
+- **"The API accepts quickly" has a condition.** The API answers fast because it only writes the request down and hands it over. That still depends on its own dependencies, the database and Temporal, being healthy and having capacity. If they are slow or down, accepting is slow or fails too.
+
 ## Not production
 
 This is a teaching deployment. Before anything like it ran for a real customer:
